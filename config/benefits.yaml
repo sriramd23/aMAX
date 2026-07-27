@@ -1,0 +1,362 @@
+# =============================================================================
+# Benefit DSL — the single source of truth for entitlement mapping & valuation.
+#
+# Each benefit is a *predicate* over a normalized transaction (or, for lounge /
+# protection families, over a derived event). Nothing about benefits is
+# hard-coded in Python: the mapper compiles these predicates, the valuation
+# reads the caps and families, the period engine reads reset_rule. Adding a
+# benefit is a YAML edit, not a code change.
+#
+# Families (each has distinct valuation mathematics — see engine/valuation.py):
+#   credit      -> deterministic: value = cap - attributed_redeemed
+#   lounge      -> shadow price:  value = missed_visits * value_per_visit
+#   protection  -> contingent:    value = P(event) * E[payout] * P(no_claim)
+#
+# reset_rule.kind (see engine/period.py):
+#   monthly | semiannual | calendar_year | medallion_year | rolling_years
+#   anchor: calendar (fixed) | enroll_date (per-member, enables proration)
+# =============================================================================
+
+meta:
+  currency: USD
+  # Amounts are the cap *per reset period* unless noted; annual_equiv in notes.
+
+tiers:
+  platinum:
+    label: "Platinum-tier (premium travel)"
+    annual_fee: 895
+    lounge_programs: [centurion, priority_pass, delta_skyclub]
+  gold:
+    label: "Gold-tier (dining-forward)"
+    annual_fee: 325
+    lounge_programs: []
+  everyday:
+    label: "Everyday-tier (entry)"
+    annual_fee: 150
+    lounge_programs: []
+
+benefits:
+
+  # ---------------------------------------------------------------- PLATINUM --
+  - id: plat_hotel_fhr
+    tier: platinum
+    label: "Fine Hotels & Resorts / prepaid hotel credit"
+    family: credit
+    predicate:
+      merchant_set: [hotel_fhr, hotel_prepaid]
+      mcc_set: [7011, 3501, 3502, 3503]
+      amount_cap: 300          # per semiannual period; $600/yr
+    reset_rule: {kind: semiannual, anchor: calendar}
+    enrollment_required: false
+    exclusions: []
+    priority: 10
+    notes: "Highest-value credit; anchor Jan/Jul."
+
+  - id: plat_resy_dining
+    tier: platinum
+    label: "Resy restaurant dining credit"
+    family: credit
+    predicate:
+      merchant_set: [resy_partner]
+      mcc_set: [5812, 5813]
+      amount_cap: 200          # per semiannual period; $400/yr
+    reset_rule: {kind: semiannual, anchor: enroll_date}   # proration demo
+    enrollment_required: false
+    exclusions: [fast_food]
+    priority: 20
+    notes: "Anchored to enroll_date -> first period is prorated."
+
+  - id: plat_digital_ent
+    tier: platinum
+    label: "Digital entertainment credit"
+    family: credit
+    predicate:
+      merchant_set: [disney_plus, hulu, espn_plus, peacock, nytimes, wsj]
+      mcc_set: [4899, 5815, 5735]
+      amount_cap: 25           # monthly; $300/yr
+    reset_rule: {kind: monthly, anchor: calendar}
+    enrollment_required: true
+    exclusions: []
+    priority: 30
+    notes: "Enrollment required -> access-gap segment if not enrolled."
+
+  - id: plat_uber_cash
+    tier: platinum
+    label: "Uber Cash (rides + eats)"
+    family: credit
+    predicate:
+      merchant_set: [uber_ride, uber_eats]
+      mcc_set: [4121, 5812, 5814]
+      amount_cap: 15           # monthly; ~$200/yr (Dec bonus ignored for simplicity)
+    reset_rule: {kind: monthly, anchor: calendar}
+    enrollment_required: true
+    exclusions: []
+    priority: 40
+    notes: "Monthly reset -> steepest urgency curve, best nudge-timing demo."
+
+  - id: plat_airline_incidental
+    tier: platinum
+    label: "Airline incidental fee credit"
+    family: credit
+    predicate:
+      merchant_set: [delta_air, united_air, american_air, jetblue_air]
+      mcc_set: [3000, 3001, 3002, 4511]
+      amount_cap: 200          # calendar year
+      covers: [baggage, seat, lounge_daypass, inflight]
+    reset_rule: {kind: calendar_year, anchor: calendar}
+    enrollment_required: true
+    exclusions: [airfare_ticket]   # canonical edge case: fees yes, tickets no
+    priority: 25
+    notes: "Ticket purchases are EXCLUDED — only incidental fees qualify."
+
+  - id: plat_saks
+    tier: platinum
+    label: "Saks Fifth Avenue credit"
+    family: credit
+    predicate:
+      merchant_set: [saks]
+      mcc_set: [5651, 5691, 5311]
+      amount_cap: 50           # per semiannual period; $100/yr
+    reset_rule: {kind: semiannual, anchor: calendar}
+    enrollment_required: true
+    exclusions: []
+    priority: 50
+    notes: "Retail; low salience -> high natural breakage."
+
+  - id: plat_clear_plus
+    tier: platinum
+    label: "CLEAR Plus membership credit"
+    family: credit
+    predicate:
+      merchant_set: [clear]
+      mcc_set: [7399, 4789]
+      amount_cap: 189          # calendar year
+    reset_rule: {kind: calendar_year, anchor: calendar}
+    enrollment_required: false
+    exclusions: []
+    priority: 60
+    notes: "Only valuable to frequent flyers -> mismatch signal for non-travelers."
+
+  - id: plat_global_entry
+    tier: platinum
+    label: "Global Entry application credit"
+    family: credit
+    predicate:
+      merchant_set: [global_entry, tsa_precheck]
+      mcc_set: [9399, 7399]
+      amount_cap: 100          # once per 4-year cycle
+    reset_rule: {kind: rolling_years, anchor: calendar, n_years: 4}
+    enrollment_required: false
+    exclusions: []
+    priority: 70
+    notes: "4-year cycle exercises the rolling-window period logic."
+
+  - id: plat_walmart_plus
+    tier: platinum
+    label: "Walmart+ monthly membership credit"
+    family: credit
+    predicate:
+      merchant_set: [walmart_plus]
+      mcc_set: [5310, 5300]
+      amount_cap: 12.95        # monthly
+    reset_rule: {kind: monthly, anchor: calendar}
+    enrollment_required: true
+    exclusions: []
+    priority: 45
+    notes: "Requires active subscription; enrollment gap common."
+
+  # -- Platinum lounge (shadow-price family) --
+  - id: plat_lounge_priority_pass
+    tier: platinum
+    label: "Priority Pass Select lounge access"
+    family: lounge
+    lounge:
+      program: priority_pass
+      visits_cap: null         # effectively unlimited
+      value_per_visit: null    # resolved per-airport from lounge catalog
+    reset_rule: {kind: calendar_year, anchor: calendar}
+    enrollment_required: true
+    priority: 15
+    notes: "Missed-visit shadow price; value = airport day-pass rate."
+
+  - id: plat_lounge_delta_skyclub
+    tier: platinum
+    label: "Delta Sky Club visits (Medallion year)"
+    family: lounge
+    lounge:
+      program: delta_skyclub
+      visits_cap: 10           # per Medallion year (Feb 1 - Jan 31)
+      value_per_visit: 59
+    reset_rule: {kind: medallion_year, anchor: calendar}
+    enrollment_required: false
+    priority: 35
+    notes: "Feb-Jan Medallion year + a hard visit cap."
+
+  # -- Platinum protection (contingent family) --
+  - id: plat_purchase_protection
+    tier: platinum
+    label: "Purchase protection (damage/theft)"
+    family: protection
+    contingent:
+      trigger: large_ticket
+      min_amount: 200
+      coverage_cap: 10000      # per item
+      event_prob: 0.03         # annual P(qualifying damage/theft) per eligible item
+      expected_payout_frac: 0.6
+      claim_rate: 0.12         # P(member actually files) — the awareness gap
+    reset_rule: {kind: calendar_year, anchor: calendar}
+    enrollment_required: false
+    priority: 80
+    notes: "Latent coverage: report active coverage as awareness, not $ lost."
+
+  - id: plat_trip_delay
+    tier: platinum
+    label: "Trip delay insurance"
+    family: protection
+    contingent:
+      trigger: flight_delayed
+      min_amount: 0
+      coverage_cap: 500        # per covered trip
+      event_prob: 1.0          # gated by an actually-delayed flight event
+      expected_payout_frac: 0.7
+      claim_rate: 0.15
+    reset_rule: {kind: calendar_year, anchor: calendar}
+    enrollment_required: false
+    priority: 85
+    notes: "Triggered only by flights with layover/delay in the flights table."
+
+  - id: plat_cell_protection
+    tier: platinum
+    label: "Cell phone protection"
+    family: protection
+    contingent:
+      trigger: carrier_bill_on_card
+      min_amount: 0
+      coverage_cap: 800        # per claim, $50 deductible
+      deductible: 50
+      event_prob: 0.08
+      expected_payout_frac: 0.5
+      claim_rate: 0.20
+    reset_rule: {kind: calendar_year, anchor: calendar}
+    enrollment_required: false
+    priority: 90
+    notes: "Active only when the wireless bill is paid on-card."
+
+  # -------------------------------------------------------------------- GOLD --
+  - id: gold_dining
+    tier: gold
+    label: "Monthly dining credit (Grubhub, partners)"
+    family: credit
+    predicate:
+      merchant_set: [grubhub, resy_partner, cheesecake, goldbelly]
+      mcc_set: [5812, 5814]
+      amount_cap: 10           # monthly; $120/yr
+    reset_rule: {kind: monthly, anchor: calendar}
+    enrollment_required: true
+    exclusions: []
+    priority: 20
+    notes: ""
+
+  - id: gold_uber
+    tier: gold
+    label: "Monthly Uber Cash"
+    family: credit
+    predicate:
+      merchant_set: [uber_ride, uber_eats]
+      mcc_set: [4121, 5812]
+      amount_cap: 10           # monthly
+    reset_rule: {kind: monthly, anchor: calendar}
+    enrollment_required: false
+    exclusions: []
+    priority: 30
+    notes: ""
+
+  - id: gold_dunkin
+    tier: gold
+    label: "Monthly Dunkin' credit"
+    family: credit
+    predicate:
+      merchant_set: [dunkin]
+      mcc_set: [5814, 5812]
+      amount_cap: 7            # monthly
+    reset_rule: {kind: monthly, anchor: calendar}
+    enrollment_required: true
+    exclusions: []
+    priority: 40
+    notes: "Small, easily-forgotten -> high breakage."
+
+  - id: gold_resort
+    tier: gold
+    label: "Semiannual hotel/resort credit"
+    family: credit
+    predicate:
+      merchant_set: [hotel_prepaid, hotel_fhr]
+      mcc_set: [7011]
+      amount_cap: 50           # per semiannual period; $100/yr
+    reset_rule: {kind: semiannual, anchor: enroll_date}
+    enrollment_required: false
+    exclusions: []
+    priority: 10
+    notes: ""
+
+  - id: gold_purchase_protection
+    tier: gold
+    label: "Purchase protection"
+    family: protection
+    contingent:
+      trigger: large_ticket
+      min_amount: 200
+      coverage_cap: 10000
+      event_prob: 0.03
+      expected_payout_frac: 0.6
+      claim_rate: 0.12
+    reset_rule: {kind: calendar_year, anchor: calendar}
+    enrollment_required: false
+    priority: 80
+    notes: ""
+
+  # ---------------------------------------------------------------- EVERYDAY --
+  - id: everyday_clear
+    tier: everyday
+    label: "CLEAR Plus credit"
+    family: credit
+    predicate:
+      merchant_set: [clear]
+      mcc_set: [7399, 4789]
+      amount_cap: 189
+    reset_rule: {kind: calendar_year, anchor: calendar}
+    enrollment_required: false
+    exclusions: []
+    priority: 20
+    notes: ""
+
+  - id: everyday_transit
+    tier: everyday
+    label: "Monthly transit/commute credit"
+    family: credit
+    predicate:
+      merchant_set: [transit_mta, transit_bart, uber_ride, lyft_ride]
+      mcc_set: [4111, 4121, 4131]
+      amount_cap: 10           # monthly
+    reset_rule: {kind: monthly, anchor: calendar}
+    enrollment_required: true
+    exclusions: []
+    priority: 30
+    notes: ""
+
+  - id: everyday_cell_protection
+    tier: everyday
+    label: "Cell phone protection"
+    family: protection
+    contingent:
+      trigger: carrier_bill_on_card
+      min_amount: 0
+      coverage_cap: 500
+      deductible: 50
+      event_prob: 0.08
+      expected_payout_frac: 0.5
+      claim_rate: 0.20
+    reset_rule: {kind: calendar_year, anchor: calendar}
+    enrollment_required: false
+    priority: 40
+    notes: ""

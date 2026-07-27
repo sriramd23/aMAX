@@ -1,0 +1,48 @@
+[project]
+name = "benefit-underutilisation"
+version = "0.1.0"
+description = "Analytics engine that quantifies unclaimed card-benefit value and turns it into measurable nudges."
+
+# 3.11 or 3.12. Not 3.13+: the pinned scientific wheels do not all publish for
+# it. The install scripts fetch a private 3.12 via uv rather than trusting
+# whatever is on the machine, so this bound should never bite an end user.
+requires-python = ">=3.11,<3.13"
+
+# Loose floors — what the code actually needs. `requirements.txt` pins the exact
+# versions the shipped figures came out of; keep the two in step when either
+# moves.
+dependencies = [
+    "pandas>=2.1",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-learn>=1.3",
+    "lightgbm>=4.1",
+    "rapidfuzz>=3.5",
+    "pyyaml>=6.0",
+    "pyarrow>=14.0",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "pytest>=7.4",
+    "matplotlib>=3.8",
+    # eval/build_notebook.py authors and executes eval.ipynb
+    "nbformat>=5.9",
+    "nbclient>=0.9",
+    "ipykernel>=6.25",
+]
+
+[project.optional-dependencies]
+# Only for `python -m scripts.fetch_tabformer` (IBM TabFormer from Kaggle).
+# Everything else runs without it; requirements.txt installs it anyway because
+# it is small.
+real-data = ["kaggle>=1.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["engine"]

@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/design-system-b8b40606-3de3-4eea-bb07-6dbc5fceb23a/_ds_bundle.css">
+  <link rel="stylesheet" href="_ds/design-system-b8b40606-3de3-4eea-bb07-6dbc5fceb23a/styles.css">
+  <script src="_ds/design-system-b8b40606-3de3-4eea-bb07-6dbc5fceb23a/_ds_bundle.js"></script>
+  <style>
+    :root{
+      --rc-brand-950:#00175a; --rc-brand-900:#002663; --rc-brand-800:#003087;
+      --rc-brand-700:#0f52ba; --rc-brand-600:#0a5cc8; --rc-brand-500:#006fcf;
+      --rc-brand-400:#2e86dc; --rc-brand-300:#7fa9df; --rc-brand-200:#bcd4ee; --rc-brand-100:#e9f1fa;
+      --rc-surface:#ffffff; --rc-surface-raised:#f4f6fa;
+      --rc-ink:#0b1b33; --rc-ink-muted:rgba(11,27,51,.62); --rc-ink-faint:rgba(11,27,51,.42);
+      --rc-hairline:rgba(11,27,51,.10);
+      --rc-accent:#0f7b54; --rc-accent-glow:rgba(15,123,84,.30);
+      --rc-silver-50:#fafbfc; --rc-silver-100:#f2f4f7; --rc-silver-200:#e4e8ee;
+      --rc-silver-300:#cfd6e0; --rc-silver-400:#a8b3c2;
+      --rc-grad-action:linear-gradient(135deg,#006fcf 0%,#0f52ba 58%,#003087 100%);
+      --rc-grad-royal:linear-gradient(140deg,#00175a 0%,#003087 36%,#0f52ba 70%,#2e86dc 100%);
+      --rc-grad-silver:linear-gradient(160deg,#ffffff 0%,#f2f4f7 44%,#e4e8ee 78%,#f8fafc 100%);
+      --rc-grad-ice:linear-gradient(180deg,#f6faff 0%,#e9f1fa 100%);
+      --rc-metal-3:#123a7d; --rc-metal-4:#0f52ba; --rc-metal-5:#10306f;
+      --rc-env-blue:#1c4fa6; --rc-env-glow:#8ab4e8;
+    }
+    html,body{margin:0;padding:0;background:var(--rc-silver-100);color:var(--rc-ink);
+      font-family:var(--rc-font);-webkit-font-smoothing:antialiased;}
+    a{color:var(--rc-brand-500);text-decoration:none}
+    a:hover{color:var(--rc-brand-700)}
+    @keyframes rcFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes rcPulseDot{0%,100%{opacity:.45}50%{opacity:1}}
+  </style>
+</helmet>
+
+<div style="min-height:100vh;background:{{surfaceBg}};color:var(--rc-ink);display:flex">
+
+  <div style="display:{{sideDisplay}};flex-direction:column;gap:5px;width:{{sideWidth}};flex:none;padding:22px 14px;border-right:1px solid var(--rc-hairline);background:rgba(255,255,255,.66);backdrop-filter:blur(10px);position:sticky;top:0;height:100vh;box-sizing:border-box;overflow:hidden;transition:width 280ms cubic-bezier(.2,.7,.2,1)">
+    <div style="display:flex;align-items:center;gap:11px;padding:4px 8px 20px">
+      <span style="flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--rc-grad-action);box-shadow:0 2px 6px rgba(0,48,135,.28);transition:transform 200ms ease" style-hover="transform:rotate(-8deg) scale(1.06)">
+        <svg viewBox="0 0 20 20" aria-hidden="true" style="width:15px;height:15px;display:block">
+          <rect x="2.2" y="4.9" width="15.6" height="10.2" rx="2.2" fill="none" stroke="#fff" stroke-width="1.5"></rect>
+          <path d="M2.2 8.5h15.6" stroke="#fff" stroke-width="2"></path>
+          <path d="M5.2 12.4h3.6" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".85"></path>
+        </svg>
+      </span>
+      <span style="display:{{labelDisplay}};font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--rc-brand-950);white-space:nowrap">aMAX</span>
+    </div>
+    <sc-for list="{{sideNav}}" as="n" hint-placeholder-count="5">
+      <a href="#" title="{{n.label}}" onClick="{{n.onClick}}" style="display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:10px;font-size:13.5px;font-weight:{{n.weight}};color:{{n.fg}};background:{{n.bg}};transition:background 160ms ease,color 160ms ease,transform 160ms ease" style-hover="background:var(--rc-brand-100);color:var(--rc-brand-700);transform:translateX(2px)">
+        <svg viewBox="0 0 16 16" aria-hidden="true" style="flex:none;width:16px;height:16px;opacity:.9"><path d="{{n.d}}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+        <span style="display:{{labelDisplay}};flex:1;white-space:nowrap">{{n.label}}</span>
+        <span style="display:{{n.badgeDisplay}};min-width:18px;text-align:center;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:700;color:#fff;background:var(--rc-brand-500)">{{n.badge}}</span>
+      </a>
+    </sc-for>
+    <div style="margin-top:auto;display:grid;gap:10px">
+      <div style="display:{{asOfDisplay}};padding:14px;border-radius:12px;background:var(--rc-grad-silver);border:1px solid var(--rc-silver-200)">
+        <div style="font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rc-ink-faint);margin-bottom:8px">Data as of</div>
+        <div style="font-size:13px;font-weight:600;color:var(--rc-brand-950);white-space:nowrap">{{asOfLabel}}</div>
+        <div style="margin-top:10px;display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--rc-ink-muted);white-space:nowrap"><span style="flex:none;width:6px;height:6px;border-radius:50%;background:var(--rc-accent);animation:rcPulseDot 1.6s ease-in-out infinite"></span>Reconciled hourly</div>
+      </div>
+      <button type="button" title="{{collapseTitle}}" onClick="{{toggleCollapse}}" style="cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border:1px solid transparent;border-radius:10px;background:transparent;font-family:var(--rc-font);font-size:12.5px;font-weight:600;color:var(--rc-ink-faint);transition:background 160ms ease,color 160ms ease,border-color 160ms ease" style-hover="background:#fff;border-color:var(--rc-silver-200);color:var(--rc-brand-700)">
+        <svg viewBox="0 0 16 16" aria-hidden="true" style="flex:none;width:16px;height:16px;transform:{{collapseCaret}};transition:transform 280ms cubic-bezier(.2,.7,.2,1)"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span style="display:{{labelDisplay}};white-space:nowrap">Collapse</span>
+      </button>
+    </div>
+  </div>
+
+  <div style="flex:1;min-width:0">
+
+    <div style="display:{{topDisplay}};align-items:center;justify-content:space-between;gap:24px;padding:14px 34px;border-bottom:1px solid var(--rc-hairline);background:rgba(255,255,255,.72);backdrop-filter:blur(10px)">
+      <div style="display:flex;align-items:center;gap:11px">
+        <span style="display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--rc-grad-action)">
+          <svg viewBox="0 0 20 20" aria-hidden="true" style="width:14px;height:14px;display:block">
+            <rect x="2.2" y="4.9" width="15.6" height="10.2" rx="2.2" fill="none" stroke="#fff" stroke-width="1.5"></rect>
+            <path d="M2.2 8.5h15.6" stroke="#fff" stroke-width="2"></path>
+            <path d="M5.2 12.4h3.6" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".85"></path>
+          </svg>
+        </span>
+        <span style="font-size:12.5px;font-weight:700;letter-spacing:.2em;color:var(--rc-brand-950)">aMAX</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:26px;font-size:13.5px">
+        <sc-for list="{{sideNav}}" as="n" hint-placeholder-count="5">
+          <a href="#" onClick="{{n.onClick}}" style="font-weight:{{n.weight}};color:{{n.fg}}" style-hover="color:var(--rc-brand-700)">{{n.label}}</a>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="max-width:1240px;min-width:1140px;box-sizing:border-box;margin:0 auto;padding:30px 34px 64px">
+
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:24px;animation:rcFadeUp 500ms ease both">
+        <div>
+          <div style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rc-brand-500);margin-bottom:9px">{{memberLine}}</div>
+          <h1 style="margin:0;font-size:31px;line-height:1.16;letter-spacing:-.022em;font-weight:700;color:var(--rc-brand-950)">Good afternoon. There is <span style="background:var(--rc-grad-action);-webkit-background-clip:text;background-clip:text;color:transparent">{{realizableStr}}</span> you can still claim on this Card.</h1>
+          <p style="margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--rc-ink-muted);max-width:640px">There is {{faceStr}} on this Card you have not claimed yet. Of that, {{reachableStr}} fits the way you already spend — so that is the only number we will ever ask you to act on.</p>
+        </div>
+        <div style="flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:11px;background:#fff;border:1px solid var(--rc-silver-200)">
+            <span style="display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--rc-brand-100);font-size:11px;font-weight:700;color:var(--rc-brand-700)">{{initials}}</span>
+            <span style="font-size:12.5px;font-weight:600;color:var(--rc-brand-950);line-height:1.3">{{memberShort}}<span style="display:block;margin-top:2px;font-size:10.5px;font-weight:500;color:var(--rc-ink-faint)">{{tierLabel}}</span></span>
+          </div>
+          <a href="signin.html" style="font-size:11.5px;font-weight:600;color:var(--rc-ink-faint)" style-hover="color:var(--rc-brand-700)">Switch account →</a>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px;margin-bottom:18px">
+
+        <div style="position:relative;overflow:hidden;border-radius:18px;padding:26px;background:var(--rc-grad-royal);box-shadow:0 24px 46px -30px rgba(0,23,90,.8);transition:transform 260ms cubic-bezier(.2,.7,.2,1),box-shadow 260ms ease" style-hover="transform:translateY(-3px);box-shadow:0 34px 58px -30px rgba(0,23,90,.92)">
+          <span aria-hidden="true" style="position:absolute;width:340px;height:340px;right:-24%;bottom:-58%;border-radius:50%;filter:blur(56px);opacity:.5;background:radial-gradient(circle,rgba(46,134,220,.95),transparent 70%)"></span>
+          <div style="position:relative;display:flex;align-items:center;gap:26px">
+            <div style="flex:none;position:relative;width:132px;height:132px;transition:transform 300ms cubic-bezier(.2,.7,.2,1),filter 300ms ease" style-hover="transform:scale(1.05);filter:drop-shadow(0 0 14px rgba(188,212,238,.5))">
+              <svg viewBox="0 0 132 132" style="width:132px;height:132px;transform:rotate(-90deg)">
+                <circle cx="66" cy="66" r="54" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="13"></circle>
+                <circle cx="66" cy="66" r="54" fill="none" stroke="url(#rcRing)" stroke-width="13" stroke-linecap="round" stroke-dasharray="{{ringDash}}"></circle>
+                <defs><linearGradient id="rcRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bcd4ee"></stop><stop offset="0.55" stop-color="#ffffff"></stop><stop offset="1" stop-color="#7fa9df"></stop></linearGradient></defs>
+              </svg>
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+                <span style="font-size:27px;font-weight:700;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums">{{captureRateStr}}</span>
+                <span style="font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rc-brand-200);margin-top:2px">Claimed</span>
+              </div>
+            </div>
+            <div style="min-width:0">
+              <div style="font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rc-brand-200)">Worth claiming now</div>
+              <div style="margin-top:7px;font-size:42px;font-weight:700;letter-spacing:-.035em;line-height:1;color:#fff;font-variant-numeric:tabular-nums;transform-origin:left center;transition:transform 240ms cubic-bezier(.2,.7,.2,1),text-shadow 240ms ease" style-hover="transform:scale(1.035);text-shadow:0 0 22px rgba(188,212,238,.6)">{{realizableStr}}</div>
+              <div style="margin-top:14px;display:grid;gap:3px;font-size:12.5px;color:rgba(233,241,250,.8)">
+                <div style="display:flex;justify-content:space-between;gap:14px;padding:4px 7px;margin:0 -7px;border-radius:7px;transition:background 160ms ease" style-hover="background:rgba(255,255,255,.09)"><span>Overall benefits available</span><strong style="font-weight:600;color:#fff;font-variant-numeric:tabular-nums">{{entitledStr}}</strong></div>
+                <div style="display:flex;justify-content:space-between;gap:14px;padding:4px 7px;margin:0 -7px;border-radius:7px;transition:background 160ms ease" style-hover="background:rgba(255,255,255,.09)"><span>Claimed till now</span><strong style="font-weight:600;color:#fff;font-variant-numeric:tabular-nums">{{capturedStr}}</strong></div>
+                <div style="display:flex;justify-content:space-between;gap:14px;padding:4px 7px;margin:0 -7px;border-radius:7px;transition:background 160ms ease" style-hover="background:rgba(255,255,255,.09)"><span>Can be claimed, a few steps away</span><strong style="font-weight:600;color:var(--rc-brand-200);font-variant-numeric:tabular-nums">{{reachableStr}}</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="border-radius:18px;padding:24px;background:{{cardBg}};border:1px solid var(--rc-silver-200);box-shadow:0 1px 2px rgba(11,27,51,.05);transition:transform 260ms cubic-bezier(.2,.7,.2,1),box-shadow 260ms ease,border-color 260ms ease" style-hover="transform:translateY(-3px);border-color:var(--rc-brand-200);box-shadow:0 18px 34px -22px rgba(0,48,135,.34)">
+          <div style="font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rc-ink-faint)">Fee you have earned back</div>
+          <div style="margin-top:12px;display:flex;align-items:baseline;gap:9px">
+            <span style="font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--rc-brand-950);font-variant-numeric:tabular-nums">{{feeBackStr}}</span>
+            <span style="font-size:13px;color:var(--rc-ink-muted)">of the {{feeStr}} yearly fee</span>
+          </div>
+          <div style="margin-top:18px;position:relative;height:34px;border-radius:8px;background:var(--rc-silver-100);overflow:hidden">
+            <span style="position:absolute;inset:0 auto 0 0;width:{{feeBackW}};background:{{feeBackFill}};transition:width 900ms cubic-bezier(.2,.7,.2,1)"></span>
+            <span style="position:absolute;top:-4px;bottom:-4px;left:100%;width:2px;background:var(--rc-brand-950)"></span>
+          </div>
+          <div style="margin-top:9px;display:flex;justify-content:space-between;font-size:11.5px;color:var(--rc-ink-faint)"><span>{{capturedStr}} claimed</span><span>{{feeStr}} fee</span></div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--rc-silver-200);font-size:12.5px;line-height:1.55;color:var(--rc-ink-muted)">Claiming what is still open would take you to <strong style="color:var(--rc-accent);font-weight:600">{{feeAfterStr}}</strong> of the fee.</div>
+        </div>
+
+        <div style="border-radius:18px;padding:24px;background:{{cardBg}};border:1px solid var(--rc-silver-200);box-shadow:0 1px 2px rgba(11,27,51,.05);transition:transform 260ms cubic-bezier(.2,.7,.2,1),box-shadow 260ms ease,border-color 260ms ease" style-hover="transform:translateY(-3px);border-color:var(--rc-brand-200);box-shadow:0 18px 34px -22px rgba(0,48,135,.34)">
+          <div style="font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rc-ink-faint)">Where your benefits go</div>
+          <div style="margin-top:20px;display:flex;align-items:flex-end;gap:10px;height:132px">
+            <sc-for list="{{waterfall}}" as="w" hint-placeholder-count="5">
+              <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;height:100%;padding:4px 2px;border-radius:9px;transition:background 180ms ease,transform 200ms ease" style-hover="background:rgba(0,111,207,.07);transform:translateY(-2px)">
+                <span style="font-size:11px;font-weight:600;color:{{w.labelFg}};font-variant-numeric:tabular-nums;white-space:nowrap">{{w.valueStr}}</span>
+                <span style="width:100%;border-radius:5px 5px 2px 2px;height:{{w.h}};background:{{w.fill}};transition:height 900ms cubic-bezier(.2,.7,.2,1),filter 200ms ease" style-hover="filter:brightness(1.09) saturate(1.1)"></span>
+                <span style="font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--rc-ink-faint);white-space:nowrap">{{w.label}}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="margin-top:12px;font-size:11px;line-height:1.5;color:var(--rc-ink-faint)">{{waterfallNote}}</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.45fr 1fr;gap:18px;margin-bottom:18px">
+
+        <div style="border-radius:18px;background:{{cardBg}};border:1px solid var(--rc-silver-200);box-shadow:0 1px 2px rgba(11,27,51,.05);overflow:hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border-bottom:1px solid var(--rc-silver-200)">
+            <div>
+              <div style="font-size:15px;font-weight:700;color:var(--rc-brand-950)">Unclaimed on this Card</div>
+              <div style="margin-top:3px;font-size:12.5px;color:var(--rc-ink-muted)">{{benefitsSubline}}</div>
+            </div>
+            <a href="#" onClick="{{toggleMismatch}}" style="flex:none;font-size:12px;font-weight:600;color:var(--rc-brand-500)">{{mismatchToggleLabel}}</a>
+          </div>
+          <sc-for list="{{benefits}}" as="b" hint-placeholder-count="6">
+            <div style="display:{{b.rowDisplay}};border-bottom:1px solid var(--rc-silver-200);opacity:{{b.rowOpacity}}">
+              <div onClick="{{b.onToggle}}" style="cursor:pointer;display:grid;grid-template-columns:1fr 128px 96px 22px;align-items:center;gap:14px;padding:15px 24px;background:{{b.rowBg}};transition:background 140ms ease" style-hover="background:var(--rc-brand-100)">
+                <div style="min-width:0">
+                  <div style="display:flex;align-items:center;gap:9px">
+                    <span style="width:7px;height:7px;border-radius:2px;flex:none;background:{{b.gapColor}}"></span>
+                    <span style="flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:600;color:var(--rc-brand-950);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{b.label}}</span>
+                    <span style="flex:none;padding:2px 7px;border-radius:5px;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:{{b.famFg}};background:{{b.famBg}}">{{b.family}}</span>
+                  </div>
+                  <div style="margin-top:6px;font-size:11.5px;color:var(--rc-ink-faint)">{{b.subline}}</div>
+                </div>
+                <div>
+                  <div style="height:6px;border-radius:999px;background:var(--rc-silver-200);overflow:hidden;display:{{b.barDisplay}}"><span style="display:block;height:100%;width:{{b.pctW}};background:{{b.barFill}}"></span></div>
+                  <div style="margin-top:6px;font-size:11px;color:var(--rc-ink-muted);font-variant-numeric:tabular-nums">{{b.progressLabel}}</div>
+                </div>
+                <div style="text-align:right;transition:transform 200ms cubic-bezier(.2,.7,.2,1);transform-origin:right center" style-hover="transform:scale(1.07)">
+                  <div style="font-size:14px;font-weight:700;color:{{b.amountFg}};font-variant-numeric:tabular-nums">{{b.reachableStr}}</div>
+                  <div style="margin-top:4px;font-size:10.5px;color:var(--rc-ink-faint)">you can claim</div>
+                </div>
+                <span style="justify-self:end;font-size:11px;color:var(--rc-ink-faint);transform:{{b.caret}};transition:transform 180ms ease">▾</span>
+              </div>
+              <sc-if value="{{b.expanded}}" hint-placeholder-val="{{false}}">
+                <div style="padding:0 24px 20px;background:var(--rc-grad-ice)">
+                  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:22px;padding:18px 20px;border-radius:12px;background:#fff;border:1px solid var(--rc-brand-200)">
+                    <div>
+                      <div style="font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rc-brand-500);margin-bottom:9px">Why you are seeing this</div>
+                      <p style="margin:0 0 14px;font-size:13px;line-height:1.6;color:var(--rc-ink)">{{b.why}}</p>
+                      <div style="display:flex;gap:10px;flex-wrap:wrap">
+                        <span style="padding:5px 10px;border-radius:7px;font-size:11px;font-weight:600;background:var(--rc-silver-100);color:var(--rc-ink-muted)">{{b.gapLabel}}</span>
+                        <span style="padding:5px 10px;border-radius:7px;font-size:11px;font-weight:600;background:var(--rc-silver-100);color:var(--rc-ink-muted)">Renews {{b.resetKind}}</span>
+                        <span style="padding:5px 10px;border-radius:7px;font-size:11px;font-weight:600;background:var(--rc-silver-100);color:var(--rc-ink-muted)">{{b.idLabel}}</span>
+                      </div>
+                    </div>
+                    <div style="display:grid;gap:9px;align-content:start">
+                      <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--rc-ink-muted)">Not claimed yet</span><strong style="font-weight:600;font-variant-numeric:tabular-nums">{{b.faceStr}}</strong></div>
+                      <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--rc-ink-muted)">You can claim</span><strong style="font-weight:600;color:var(--rc-brand-700);font-variant-numeric:tabular-nums">{{b.reachableStr}}</strong></div>
+                      <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--rc-ink-muted)">Likely to claim</span><strong style="font-weight:600;color:var(--rc-accent);font-variant-numeric:tabular-nums">{{b.realizableStr}}</strong></div>
+                      <button type="button" onClick="{{b.onClaim}}" style="display:{{b.claimDisplay}};margin-top:6px;cursor:pointer;padding:10px 16px;border:none;border-radius:9px;font-family:var(--rc-font);font-size:12.5px;font-weight:600;color:#fff;background:var(--rc-grad-action);box-shadow:0 6px 16px rgba(0,48,135,.24)">{{b.claimLabel}}</button>
+                    </div>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display:grid;gap:18px;align-content:start">
+          <div style="border-radius:18px;background:{{cardBg}};border:1px solid var(--rc-silver-200);box-shadow:0 1px 2px rgba(11,27,51,.05);padding:20px 22px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div style="font-size:15px;font-weight:700;color:var(--rc-brand-950)">To do</div>
+              <span style="padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700;color:var(--rc-brand-700);background:var(--rc-brand-100)">{{nudgeCountLabel}}</span>
+            </div>
+            <div style="margin-top:5px;font-size:12px;color:var(--rc-ink-faint)">Never more than three a month. We would rather say nothing than repeat ourselves.</div>
+            <div style="margin-top:16px;display:grid;gap:11px">
+              <sc-for list="{{nudges}}" as="n" hint-placeholder-count="3">
+                <div style="padding:15px 16px;border-radius:13px;border:1px solid {{n.border}};background:{{n.bg}};transition:transform 220ms cubic-bezier(.2,.7,.2,1),box-shadow 220ms ease" style-hover="transform:translateY(-2px);box-shadow:0 14px 26px -18px rgba(0,48,135,.5)">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px">
+                    <span style="padding:3px 8px;border-radius:6px;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:{{n.tagFg}};background:{{n.tagBg}}">{{n.tag}}</span>
+                    <span style="flex:none;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:{{n.clockFg}}"><span style="width:5px;height:5px;border-radius:50%;background:{{n.clockFg}}"></span>{{n.clock}}</span>
+                  </div>
+                  <p style="margin:0;font-size:13px;line-height:1.55;color:var(--rc-ink)">{{n.reason}}</p>
+                  <div style="margin-top:13px;display:flex;align-items:center;gap:10px">
+                    <button type="button" onClick="{{n.onClaim}}" style="cursor:pointer;padding:8px 14px;border:none;border-radius:8px;font-family:var(--rc-font);font-size:12px;font-weight:600;color:#fff;background:var(--rc-grad-action)">{{n.cta}}</button>
+                    <a href="#" onClick="{{n.onDismiss}}" style="font-size:12px;color:var(--rc-ink-faint)">Not now</a>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="border-radius:18px;background:{{cardBg}};border:1px solid var(--rc-silver-200);box-shadow:0 1px 2px rgba(11,27,51,.05);padding:20px 22px">
+            <div style="font-size:15px;font-weight:700;color:var(--rc-brand-950)">Lounge access</div>
+            <div style="margin-top:14px;display:flex;align-items:center;gap:16px">
+              <div style="flex:none;display:flex;align-items:flex-end;gap:4px;height:44px">
+                <sc-for list="{{loungeBars}}" as="b" hint-placeholder-count="5">
+                  <span style="width:9px;border-radius:3px;height:{{b.h}};background:{{b.fill}}"></span>
+                </sc-for>
+              </div>
+              <div>
+                <div style="font-size:19px;font-weight:700;color:var(--rc-brand-950)">{{loungeVisits}}</div>
+                <div style="margin-top:4px;font-size:12.5px;line-height:1.5;color:var(--rc-ink-muted)">approximately <strong style="color:var(--rc-brand-700);font-weight:600">{{loungeUnused}}</strong> of access unused</div>
+              </div>
+            </div>
+            <div style="margin-top:14px;padding-top:13px;border-top:1px solid var(--rc-silver-200);font-size:11.5px;line-height:1.5;color:var(--rc-ink-faint)">{{loungeNote}}</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:18px;margin-bottom:18px">
+
+        <div style="border-radius:18px;background:{{cardBg}};border:1px solid var(--rc-silver-200);box-shadow:0 1px 2px rgba(11,27,51,.05);padding:22px 24px">
+          <div style="font-size:15px;font-weight:700;color:var(--rc-brand-950)">How much you have used</div>
+          <div style="margin-top:3px;font-size:12.5px;color:var(--rc-ink-muted)">Each credit this year, against the amount built up so far.</div>
+          <div style="margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+            <sc-for list="{{rings}}" as="r" hint-placeholder-count="8">
+              <div style="text-align:center;padding:6px 2px;border-radius:12px;transition:background 180ms ease" style-hover="background:var(--rc-brand-100)">
+                <div style="position:relative;width:100%;aspect-ratio:1;max-width:78px;margin:0 auto;transition:transform 280ms cubic-bezier(.2,.7,.2,1),filter 280ms ease" style-hover="transform:scale(1.08);filter:drop-shadow(0 6px 12px rgba(0,48,135,.28))">
+                  <svg viewBox="0 0 78 78" style="width:100%;height:100%;transform:rotate(-90deg)">
+                    <circle cx="39" cy="39" r="31" fill="none" stroke="var(--rc-silver-200)" stroke-width="8"></circle>
+                    <circle cx="39" cy="39" r="31" fill="none" stroke="{{r.stroke}}" stroke-width="8" stroke-linecap="{{r.cap}}" stroke-dasharray="{{r.dash}}"></circle>
+                  </svg>
+                  <div style="position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--rc-brand-950);font-variant-numeric:tabular-nums">{{r.pctStr}}</div>
+                </div>
+                <div style="margin-top:9px;font-size:11.5px;font-weight:600;line-height:1.35;color:var(--rc-ink)">{{r.name}}</div>
+                <div style="margin-top:3px;font-size:10.5px;color:var(--rc-ink-faint);font-variant-numeric:tabular-nums">{{r.detail}}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="border-radius:18px;background:{{cardBg}};border:1px solid var(--rc-silver-200);box-shadow:0 1px 2px rgba(11,27,51,.05);padding:22px 24px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px">
+            <div>
+              <div style="font-size:15px;font-weight:700;color:var(--rc-brand-950)">When these renew</div>
+              <div style="margin-top:3px;font-size:12.5px;color:var(--rc-ink-muted)">Some renew every month, some once every four years — so these are grouped, not to scale.</div>
+            </div>
+          </div>
+          <div style="margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+            <sc-for list="{{bands}}" as="d" hint-placeholder-count="4">
+              <div style="border-radius:12px;border:1px solid {{d.border}};background:{{d.bg}};padding:14px 14px 12px;min-height:150px">
+                <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:{{d.headFg}}">{{d.head}}</div>
+                <div style="margin-top:3px;font-size:10.5px;color:var(--rc-ink-faint)">{{d.range}}</div>
+                <div style="margin-top:12px;display:grid;gap:8px">
+                  <sc-for list="{{d.items}}" as="i" hint-placeholder-count="2">
+                    <div style="padding:9px 10px;border-radius:9px;background:#fff;border:1px solid var(--rc-silver-200);cursor:default;transition:transform 200ms cubic-bezier(.2,.7,.2,1),box-shadow 200ms ease,border-color 200ms ease" style-hover="transform:translateY(-2px);border-color:var(--rc-brand-300);box-shadow:0 8px 16px -8px rgba(0,48,135,.4)">
+                      <div style="font-size:11.5px;font-weight:600;line-height:1.35;color:var(--rc-brand-950)">{{i.name}}</div>
+                      <div style="margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+                        <span style="font-size:11px;font-weight:700;color:var(--rc-brand-700);font-variant-numeric:tabular-nums">{{i.amount}}</span>
+                        <span style="font-size:10px;color:var(--rc-ink-faint)">{{i.when}}</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                  <div style="display:{{d.emptyDisplay}};padding:9px 10px;border-radius:9px;border:1px dashed var(--rc-silver-300);font-size:11px;color:var(--rc-ink-faint)">Nothing renewing</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+
+        <div style="border-radius:18px;background:{{cardBg}};border:1px solid var(--rc-silver-200);box-shadow:0 1px 2px rgba(11,27,51,.05);padding:22px 24px">
+          <div style="font-size:15px;font-weight:700;color:var(--rc-brand-950)">{{comparePanelTitle}}</div>
+          <div style="margin-top:3px;font-size:12.5px;color:var(--rc-ink-muted)">{{comparePanelSub}}</div>
+          <div style="margin-top:20px;display:grid;gap:16px">
+            <sc-for list="{{cardRows}}" as="c" hint-placeholder-count="2">
+              <div style="padding:8px 10px;margin:0 -10px;border-radius:11px;transition:background 180ms ease" style-hover="background:var(--rc-brand-100)">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px">
+                  <span style="font-size:13px;font-weight:600;color:{{c.nameFg}}">{{c.name}}</span>
+                  <span style="font-size:12.5px;font-weight:700;color:{{c.rateFg}};font-variant-numeric:tabular-nums">{{c.rate}}</span>
+                </div>
+                <div style="height:12px;border-radius:999px;background:var(--rc-silver-100);overflow:hidden;position:relative">
+                  <span style="position:absolute;inset:0 auto 0 0;width:{{c.w}};background:{{c.fill}};border-radius:999px"></span>
+                </div>
+                <div style="margin-top:7px;display:flex;justify-content:space-between;font-size:11px;color:var(--rc-ink-faint);font-variant-numeric:tabular-nums"><span>{{c.captured}}</span><span>{{c.reach}}</span></div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--rc-silver-200);font-size:11px;line-height:1.55;color:var(--rc-ink-faint)">{{comparePanelNote}}</div>
+        </div>
+
+        <div style="border-radius:18px;background:var(--rc-grad-silver);border:1px solid var(--rc-silver-200);box-shadow:0 1px 2px rgba(11,27,51,.05);padding:22px 24px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div style="flex:1 1 auto;min-width:0;font-size:15px;font-weight:700;color:var(--rc-brand-950)">Coverage you already hold</div>
+            <span style="flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700;color:var(--rc-ink-muted);background:#fff;border:1px solid var(--rc-silver-200)">Not money owed</span>
+          </div>
+          <div style="margin-top:3px;font-size:12.5px;color:var(--rc-ink-muted)">Cover that already applies to things you have bought. This is not money waiting for you — we never add it to the totals above.</div>
+          <div style="margin-top:18px;display:grid;gap:12px">
+            <sc-for list="{{coverage}}" as="c" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:1fr 92px;align-items:center;gap:14px;padding:13px 15px;border-radius:11px;background:#fff;border:1px solid var(--rc-silver-200);transition:transform 200ms cubic-bezier(.2,.7,.2,1),border-color 200ms ease,box-shadow 200ms ease" style-hover="transform:translateX(3px);border-color:var(--rc-brand-200);box-shadow:0 10px 20px -14px rgba(0,48,135,.4)">
+                <div>
+                  <div style="font-size:13px;font-weight:600;color:var(--rc-brand-950)">{{c.label}}</div>
+                  <div style="margin-top:7px;height:5px;border-radius:999px;background:var(--rc-silver-100);overflow:hidden"><span style="display:block;height:100%;width:{{c.w}};background:{{chartFill}}"></span></div>
+                  <div style="margin-top:6px;font-size:11px;color:var(--rc-ink-faint)">{{c.latent}} of cover in place</div>
+                </div>
+                <div style="text-align:right">
+                  <div style="font-size:14px;font-weight:700;color:var(--rc-brand-700);font-variant-numeric:tabular-nums">{{c.ev}}</div>
+                  <div style="margin-top:3px;font-size:10px;color:var(--rc-ink-faint)">typical payout</div>
+                </div>
+              </div>
+            </sc-for>
+            <div style="display:{{coverageEmptyDisplay}};padding:14px 15px;border-radius:11px;border:1px dashed var(--rc-silver-300);font-size:12px;line-height:1.55;color:var(--rc-ink-faint)">No protection cover is active on this Card right now. Cover appears here once you buy something it applies to.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <sc-if value="{{claimOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:32px;background:rgba(0,23,90,.34);backdrop-filter:blur(3px)">
+      <div style="width:520px;max-width:100%;border-radius:20px;background:#fff;border:1px solid var(--rc-silver-200);box-shadow:0 40px 80px -30px rgba(0,23,90,.55);overflow:hidden;animation:rcFadeUp 260ms ease both">
+        <div style="padding:22px 26px;background:var(--rc-grad-royal)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px">
+            <div style="white-space:nowrap;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rc-brand-200)">Claim · step {{claimStepNo}} of 3</div>
+            <a href="#" onClick="{{closeClaim}}" style="color:rgba(233,241,250,.7);font-size:13px">Close</a>
+          </div>
+          <div style="margin-top:10px;font-size:20px;font-weight:700;line-height:1.25;color:#fff">{{claimBenefit}}</div>
+          <div style="margin-top:14px;display:flex;gap:6px">
+            <span style="flex:1;height:3px;border-radius:999px;background:{{claimBar1}}"></span>
+            <span style="flex:1;height:3px;border-radius:999px;background:{{claimBar2}}"></span>
+            <span style="flex:1;height:3px;border-radius:999px;background:{{claimBar3}}"></span>
+          </div>
+        </div>
+        <div style="padding:24px 26px">
+          <div style="font-size:15px;font-weight:700;color:var(--rc-brand-950)">{{claimTitle}}</div>
+          <p style="margin:9px 0 0;font-size:13.5px;line-height:1.6;color:var(--rc-ink-muted)">{{claimBody}}</p>
+          <div style="margin-top:18px;padding:15px 17px;border-radius:12px;background:var(--rc-grad-ice);border:1px solid var(--rc-brand-200)">
+            <div style="font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rc-brand-500)">{{claimNoteHead}}</div>
+            <div style="margin-top:7px;font-size:13px;line-height:1.55;color:var(--rc-ink)">{{claimNote}}</div>
+          </div>
+          <div style="margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <a href="#" onClick="{{closeClaim}}" style="font-size:13px;color:var(--rc-ink-faint)">Cancel</a>
+            <button type="button" onClick="{{claimNext}}" style="cursor:pointer;padding:12px 24px;border:none;border-radius:10px;font-family:var(--rc-font);font-size:13.5px;font-weight:600;color:#fff;background:var(--rc-grad-action);box-shadow:0 8px 20px rgba(0,48,135,.26)">{{claimCta}}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1400},&quot;surface&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;White&quot;,&quot;Paper&quot;,&quot;Cool silver&quot;],&quot;default&quot;:&quot;Cool silver&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Palette&quot;},&quot;chartStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Minimal&quot;,&quot;Flat&quot;,&quot;Gradient&quot;],&quot;default&quot;:&quot;Gradient&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Palette&quot;},&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Sidebar&quot;,&quot;Top nav&quot;],&quot;default&quot;:&quot;Sidebar&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Layout&quot;}}">
+const BENEFITS = [
+  { id:'plat_lounge_priority_pass', label:'Priority Pass Select lounge access', family:'lounge',
+    cap:0, captured:2, face:62.33, reachable:62.33, realizable:56.05, gap:'awareness', reset:'medallion year',
+    why:'You hold Priority Pass Select but have entered a participating lounge twice this year. We saw four departures from airports with an eligible lounge in your terminal where no visit was recorded.',
+    claim:'Add pass to wallet' },
+  { id:'plat_saks', label:'Saks Fifth Avenue credit', family:'credit',
+    cap:50, captured:26.32, face:23.68, reachable:23.68, realizable:13.26, gap:'awareness', reset:'semiannual',
+    why:'You used $26.32 of the current $50 semiannual allowance in February. The remaining balance does not carry over and the cycle closes in sixteen days.',
+    claim:'Shop the balance' },
+  { id:'plat_global_entry', label:'Global Entry application credit', family:'credit',
+    cap:100, captured:0, face:100.00, reachable:15.40, realizable:12.32, gap:'awareness', reset:'rolling 4 years',
+    why:'A $28 charge to a trusted-traveller programme settled on another card in April. Routing that spend to this Card would have drawn on a credit you have not touched in the current four-year cycle.',
+    claim:'Set as default card' },
+  { id:'plat_uber_cash', label:'Uber Cash monthly credit', family:'credit',
+    cap:90, captured:82.50, face:7.50, reachable:7.50, realizable:5.90, gap:'awareness', reset:'monthly',
+    why:'Five of six monthly allowances have been drawn in full. June has $7.50 outstanding and monthly credits do not accumulate.',
+    claim:'Open Uber' },
+  { id:'plat_digital_entertainment', label:'Digital entertainment credit', family:'credit',
+    cap:120, captured:100.00, face:20.00, reachable:3.20, realizable:2.52, gap:'access', reset:'monthly',
+    why:'Enrolment covers four of the eligible services. Two further subscriptions on your statement are with providers you have not yet added, so the monthly allowance closes short.',
+    claim:'Add the missing services' },
+  { id:'plat_walmart_plus', label:'Walmart+ membership credit', family:'credit',
+    cap:77.70, captured:66.91, face:10.79, reachable:1.20, realizable:0.94, gap:'access', reset:'monthly',
+    why:'The membership renews on this Card but one month lapsed before auto-renew resumed, and the statement credit is only issued against a settled renewal charge.',
+    claim:'Check renewal' },
+  { id:'plat_clear_plus', label:'CLEAR Plus membership credit', family:'credit',
+    cap:199, captured:99.50, face:99.50, reachable:0, realizable:0, gap:'mismatch', reset:'calendar year',
+    why:'No enrolment and no travel through a CLEAR-equipped airport in the last twelve months. There is no route through your own behaviour to this credit, so we do not count it as owed to you.',
+    claim:'' },
+  { id:'plat_equinox', label:'Equinox credit', family:'credit',
+    cap:300, captured:143.75, face:156.25, reachable:0, realizable:0, gap:'mismatch', reset:'monthly',
+    why:'The eligible membership lapsed in March and no fitness spend has appeared since. Remaining monthly allowances have no charge to attach to.',
+    claim:'' },
+  { id:'plat_airline_incidental', label:'Airline incidental fee credit', family:'credit',
+    cap:200, captured:200, face:0, reachable:0, realizable:0, gap:'none', reset:'calendar year',
+    why:'Fully drawn. Two hundred dollars of qualifying airline fees were credited between January and May.',
+    claim:'' }
+];
+
+const NUDGES = [
+  { id:'plat_lounge_priority_pass', trigger:'reset_approaching', days:200,
+    reason:'$56 Priority Pass Select lounge access still available - resets in 200 days.', cta:'Add to wallet' },
+  { id:'plat_saks', trigger:'reset_approaching', days:16,
+    reason:'$13 Saks Fifth Avenue credit still available - resets in 16 days.', cta:'Use the balance' },
+  { id:'plat_global_entry', trigger:'eligible_spend_wrong_card', days:930,
+    reason:'You spent $28 on purchases eligible for your Global Entry application credit using another card - routing that here would capture about $12; resets in 930 days.', cta:'Route to this Card' }
+];
+
+const COVERAGE = [
+  { label:'Purchase protection', latent:10000, ev:210.00 },
+  { label:'Baggage insurance', latent:1250, ev:88.00 },
+  { label:'Trip delay insurance', latent:500, ev:297.50 },
+  { label:'Cell phone protection', latent:800, ev:25.60 }
+];
+
+const CARDS = [
+  { key:'platinum', name:'Platinum', sub:'$895 · 66.9%', fee:'$895', entitled:1256.70, captured:840.98, face:480.05, reachable:113.31, rate:0.669 },
+  { key:'gold', name:'Gold', sub:'$325 · 57.1%', fee:'$325', entitled:420.00, captured:240.00, face:198.40, reachable:61.40, rate:0.571 },
+  { key:'everyday', name:'Everyday', sub:'$150 · 25.0%', fee:'$150', entitled:180.00, captured:45.00, face:141.60, reachable:18.90, rate:0.250 }
+];
+
+const CLAIM_STEPS = [
+  { title:'Confirm the benefit', body:'We will apply this against the current cycle only. Nothing is charged and no new account is opened.',
+    noteHead:'What we will do', cta:'Continue' },
+  { title:'Make this Card the route', body:'Setting this Card as the payment route for the merchant is what turns reachable value into captured value. You can undo it at any time.',
+    noteHead:'Evidence on file', cta:'Set the route' },
+  { title:'Done — we will watch the clock', body:'You will hear from us once, shortly before the cycle closes, and only if the balance is still outstanding.',
+    noteHead:'Next reminder', cta:'Back to dashboard' }
+];
+
+const SURFACES = { 'White':'#ffffff', 'Paper':'#faf9f7', 'Cool silver':'#f2f4f7' };
+
+// ---------------------------------------------------------------------------
+// Live data. The consts above are the design's baked sample for M000006 — real
+// engine output, kept as the offline fallback so the page still renders from
+// file:// or with the API down (the demo video must not depend on a server).
+// When the API answers, everything below is driven by it instead.
+// ---------------------------------------------------------------------------
+const API = '';                        // same origin — FastAPI mounts web/ at /
+
+// Plain-English labels. The engine's vocabulary (face / reachable / realizable /
+// awareness / access / mismatch) is precise and is what the deck and the API use,
+// but no cardholder should have to learn it to read their own balance. The
+// translation lives here, in one place, rather than being scattered as literals.
+const GAP_WORD = {
+  awareness: 'You may not know about this',
+  access:    'Needs a sign-up step first',
+  mismatch:  'Not a fit for how you spend',
+  none:      'All claimed'
+};
+const GAP_SHORT = {
+  awareness: 'Not known about',
+  access:    'Sign-up needed',
+  mismatch:  'Not a fit',
+  none:      'All claimed'
+};
+// Must be module-scope: the comparison panel reads it before the tab strip is built.
+const CASE_LABEL = {
+  awareness:'Did not know', access:'Never signed up', mismatch:'Wrong card',
+  optimizer:'Uses it well', dormant:'Barely uses it',
+  gold:'Gold card', everyday:'Everyday card'
+};
+const RESET_WORD = {
+  'monthly': 'every month',
+  'semiannual': 'every 6 months',
+  'calendar year': 'every year',
+  'medallion year': 'every Medallion year',
+  'rolling 4 years': 'once every 4 years'
+};
+const resetWord = (r) => RESET_WORD[r] || (r ? 'every ' + r : '');
+
+// Progress colour by how much of a credit has been used. Yellow is "barely
+// touched", blue is "under way", green is "done". Deliberately no red: an
+// unclaimed benefit is money still available to the member, not a failure, and
+// colouring it as an error would contradict everything the product says.
+const BAR_LOW    = 'linear-gradient(90deg,#e0a11b,#f0b840)';
+const BAR_MID    = 'linear-gradient(90deg,#006fcf,#0f52ba)';
+const BAR_DONE   = 'linear-gradient(90deg,#0f7b54,#12996a)';
+const barFor = (pct) => pct >= 0.995 ? BAR_DONE : pct < 0.34 ? BAR_LOW : BAR_MID;
+
+const CLAIM_CTA = (b) => {
+  if (b.gap === 'mismatch' || b.realizable <= 0) return '';
+  if (b.family === 'lounge') return 'Add pass to wallet';
+  if (b.offcard_eligible > 0) return 'Set as default card';
+  if (b.gap === 'access') return b.enrolled ? 'Use the balance' : 'Complete enrolment';
+  return 'Use the balance';
+};
+
+class Component extends DCLogic {
+  state = { p: 0, expanded: null, showMismatch: true, card: 'platinum',
+            claim: null, claimStep: 0, dismissed: [], section: 'Overview', collapsed: false,
+            memberId: null, live: null, loading: false, apiUp: null,
+            book: null, asOf: null };
+
+  componentDidMount() {
+    try {
+      if (localStorage.getItem('rc-sidebar-collapsed') === '1') this.setState({ collapsed: true });
+    } catch (e) {}
+    this.loadFeatured();
+    const dur = 1200, t0 = performance.now();
+    const step = (ts) => {
+      const p = Math.min((ts - t0) / dur, 1);
+      this.setState({ p: 1 - Math.pow(1 - p, 3) });
+      if (p < 1) this.raf = requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+    // A backgrounded tab never fires rAF; land on the real figures anyway.
+    this.fallback = setTimeout(() => { if (this.state.p === 0) this.setState({ p: 1 }); }, 700);
+  }
+  componentWillUnmount() { if (this.raf) cancelAnimationFrame(this.raf); clearTimeout(this.fallback); }
+
+  // -- live data ------------------------------------------------------------ //
+  /** This page shows ONE account: whichever id arrived in the query string from
+   *  signin.html. It deliberately does not fetch the featured list, so no other
+   *  member's figures are ever loaded into this document — not rendered, not in
+   *  memory, not in the network log. Switching accounts is a round trip through
+   *  signin.html. With no `?member=` we stay on the baked sample, which keeps the
+   *  page working from file:// and with the API down. */
+  loadFeatured() {
+    let want = null;
+    try { want = new URLSearchParams(location.search).get('member'); } catch (e) {}
+    if (want) this.selectMember(want);
+    else this.setState({ apiUp: false });
+
+    // Aggregate benchmark only — means and counts over every account, never a
+    // row. Same figures the signed-out page shows, so this leaks nothing.
+    fetch(API + '/portfolio/summary')
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(s => this.setState({ book: s.member_distribution || null,
+                                 asOf: s.as_of || null }))
+      .catch(() => {});
+  }
+
+  selectMember(id) {
+    if (!id || id === this.state.memberId) return;
+    this.setState({ loading: true, memberId: id, expanded: null, dismissed: [], claim: null });
+    Promise.all([
+      fetch(API + '/member/' + id + '/leakage').then(r => r.json()),
+      fetch(API + '/member/' + id + '/nudges').then(r => r.json())
+    ]).then(([leak, nud]) => {
+      this.setState({ live: Object.assign({}, leak, { top_nudges: nud.top_nudges || [] }),
+                      loading: false });
+    }).catch(() => this.setState({ loading: false, apiUp: false, live: null }));
+  }
+
+  /** One shape for the renderer, whether the numbers came from the API or the
+   *  baked sample. Field names follow the baked sample so nothing below changed. */
+  view() {
+    const L = this.state.live;
+    if (!L) {
+      const c = CARDS.find(x => x.key === this.state.card) || CARDS[0];
+      return {
+        memberId: 'M000006', tier: 'Platinum', fee: 895,
+        entitled: c.entitled, captured: c.captured, face: c.face,
+        reachable: c.reachable, realizable: c.reachable * 0.7865,
+        credit: { entitled: c.entitled, captured: c.captured, face: c.face,
+                  reachable: c.reachable, realizable: c.reachable * 0.7865 },
+        benefits: BENEFITS, nudges: NUDGES, coverage: COVERAGE, isLive: false
+      };
+    }
+    const s = L.summary || {};
+    return {
+      memberId: L.member_id,
+      tier: (L.tier || '').charAt(0).toUpperCase() + (L.tier || '').slice(1),
+      fee: L.annual_fee || 0,
+      entitled: s.entitled_ytd || 0, captured: s.captured_ytd || 0,
+      face: s.face_leakage || 0, reachable: s.reachable || 0,
+      realizable: s.realizable || 0,
+      credit: s.credit || { entitled:0, captured:0, face:0, reachable:0, realizable:0 },
+      isLive: true,
+      benefits: (L.benefits || []).map(b => ({
+        id: b.benefit_id, label: b.label, family: b.family,
+        cap: b.cap, captured: b.captured, face: b.face,
+        reachable: b.reachable, realizable: b.realizable,
+        gap: b.gap, reset: b.reset, days: b.days_to_reset,
+        offcard_eligible: b.offcard_eligible, enrolled: b.enrolled,
+        why: b.evidence, claim: CLAIM_CTA(b)
+      })),
+      nudges: (L.top_nudges || []).map(n => ({
+        id: n.benefit_id, trigger: n.trigger, days: n.days_to_reset,
+        reason: n.reason, cta: 'Open'
+      })),
+      coverage: (L.coverage || []).map(c => ({
+        label: c.label, latent: c.latent_coverage, ev: c.expected_value
+      }))
+    };
+  }
+
+  money(v, dp) {
+    const d = dp === undefined ? 2 : dp;
+    return '$' + v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  m0(v) { return this.money(v, 0); }
+
+  chartPaint() {
+    const s = this.props.chartStyle || 'Gradient';
+    if (s === 'Minimal') return 'var(--rc-brand-300)';
+    if (s === 'Flat') return 'var(--rc-brand-500)';
+    return 'linear-gradient(90deg,#006fcf,#0f52ba)';
+  }
+  ringPaint() {
+    const s = this.props.chartStyle || 'Gradient';
+    if (s === 'Minimal') return 'var(--rc-brand-300)';
+    if (s === 'Flat') return 'var(--rc-brand-500)';
+    return 'url(#rcRing)';
+  }
+
+  renderVals() {
+    const p = this.state.p;
+    const V = this.view();
+    const entitled = V.entitled, captured = V.captured, reachable = V.reachable;
+    const face = V.face;
+    const realizable = V.realizable;
+    const rate = entitled > 0 ? captured / entitled : 0;
+    const fill = this.chartPaint();
+    const ringStroke = this.ringPaint();
+    const layoutSide = (this.props.layout || 'Sidebar') === 'Sidebar';
+
+    const RING_C = 2 * Math.PI * 54;
+    const gapColor = { awareness:'var(--rc-brand-500)', access:'var(--rc-brand-300)',
+                       mismatch:'var(--rc-silver-400)', none:'var(--rc-accent)' };
+
+    const benefits = V.benefits.map(b => {
+      const hidden = b.gap === 'mismatch' && !this.state.showMismatch;
+      const expanded = this.state.expanded === b.id;
+      const isLounge = b.family === 'lounge';
+      const pct = b.cap > 0 ? b.captured / b.cap : 0;
+      const done = b.face < 0.005;
+      return {
+        ...b,
+        rowDisplay: hidden ? 'none' : 'block',
+        rowOpacity: b.gap === 'mismatch' ? 0.62 : 1,
+        rowBg: expanded ? 'var(--rc-brand-100)' : 'transparent',
+        expanded,
+        caret: expanded ? 'rotate(180deg)' : 'rotate(0deg)',
+        gapColor: gapColor[b.gap] || 'var(--rc-silver-400)',
+        famBg: isLounge ? 'var(--rc-brand-100)' : 'var(--rc-silver-100)',
+        famFg: isLounge ? 'var(--rc-brand-700)' : 'var(--rc-ink-faint)',
+        barDisplay: isLounge ? 'none' : 'block',
+        pctW: Math.round(pct * 100) + '%',
+        progressLabel: isLounge
+          ? Math.round(b.captured) + (Math.round(b.captured) === 1 ? ' visit' : ' visits') + ' · no cap'
+          : this.m0(b.captured) + ' of ' + this.m0(b.cap) + ' used',
+        barFill: barFor(pct),
+        gapLabel: GAP_WORD[b.gap] || b.gap,
+        subline: b.gap === 'mismatch'
+          ? 'Does not match how you spend — we do not count it as yours'
+          : done ? 'All claimed for now · renews ' + resetWord(b.reset)
+          : (GAP_SHORT[b.gap] || b.gap) + ' · renews ' + resetWord(b.reset),
+        amountFg: b.reachable > 0 ? 'var(--rc-brand-700)' : 'var(--rc-ink-faint)',
+        reachableStr: b.reachable > 0 ? this.money(b.reachable) : '—',
+        faceStr: this.money(b.face),
+        realizableStr: b.realizable > 0 ? this.money(b.realizable) : '—',
+        idLabel: b.id,
+        resetKind: resetWord(b.reset),
+        claimDisplay: b.claim ? 'inline-block' : 'none',
+        claimLabel: b.claim,
+        onToggle: () => this.setState(s => ({ expanded: s.expanded === b.id ? null : b.id })),
+        onClaim: (e) => { e.stopPropagation(); this.setState({ claim: b.id, claimStep: 0 }); }
+      };
+    });
+
+    const trigStyle = {
+      reset_approaching: { tag:'Renews soon', tagBg:'#fff2e0', tagFg:'#8a4b00',
+        border:'var(--rc-brand-200)', bg:'var(--rc-grad-ice)' },
+      eligible_spend_wrong_card: { tag:'Paid with another card', tagBg:'var(--rc-brand-100)', tagFg:'var(--rc-brand-700)',
+        border:'var(--rc-brand-300)', bg:'#fff' },
+      latent_coverage_awareness: { tag:'Cover you already have', tagBg:'var(--rc-silver-100)', tagFg:'var(--rc-ink-muted)',
+        border:'var(--rc-silver-200)', bg:'#fff' }
+    };
+    const clock = (d) => d <= 31 ? d + ' days left'
+      : d <= 365 ? Math.round(d / 30) + ' months left'
+      : (d / 365).toFixed(1) + ' years left';
+
+    const nudges = V.nudges.filter(n => this.state.dismissed.indexOf(n.id) < 0).map(n => {
+      const t = trigStyle[n.trigger] || trigStyle.reset_approaching;
+      return { ...n, ...t,
+        clock: clock(n.days),
+        clockFg: n.days <= 31 ? '#b45309' : 'var(--rc-ink-faint)',
+        onClaim: () => this.setState({ claim: n.id, claimStep: 0 }),
+        onDismiss: (e) => { e.preventDefault(); this.setState(s => ({ dismissed: s.dismissed.concat([n.id]) })); }
+      };
+    });
+
+    // Credit family only. Lounge access has no dollar cap, so including it would
+    // make Face taller than Entitled and the waterfall would step up.
+    const C = V.credit;
+    const wf = [
+      { label:'Available', v: C.entitled, fill:'var(--rc-silver-300)', dark:false },
+      { label:'Claimed', v: C.captured, fill:'var(--rc-brand-300)', dark:false },
+      { label:'Not claimed', v: C.face, fill:'var(--rc-silver-200)', dark:false },
+      { label:'You can claim', v: C.reachable, fill: fill, dark:true },
+      { label:'Likely', v: C.realizable, fill:'linear-gradient(180deg,#0f7b54,#0b5c3f)', dark:true }
+    ];
+    const wfTop = Math.max(1, ...wf.map(w => w.v));
+    const waterfall = wf.map(w => ({
+      label: w.label,
+      valueStr: this.m0(w.v * p),
+      labelFg: w.dark ? 'var(--rc-brand-700)' : 'var(--rc-ink-muted)',
+      fill: w.fill,
+      h: Math.max(4, Math.round((w.v / wfTop) * 108 * p)) + 'px'
+    }));
+
+    // utilisation rings: every capped benefit on the account, biggest cap first
+    const ringData = V.benefits
+      .filter(b => b.cap > 0)
+      .sort((a, b) => b.cap - a.cap)
+      .slice(0, 8)
+      .map(b => ({ name: b.label, cap: b.cap, cur: b.captured }));
+    const RC = 2 * Math.PI * 31;
+    // same three stages as the table bars — barely touched / under way / done
+    const RING_LOW = '#e0a11b', RING_MID = 'var(--rc-brand-500)', RING_DONE = 'var(--rc-accent)';
+    const rings = ringData.map(r => {
+      const used = r.cap > 0 ? r.cur / r.cap : 0;
+      const f = used * p;
+      return { name:r.name, pctStr: Math.round(used * 100 * p) + '%',
+        detail: this.m0(r.cur) + ' of ' + this.m0(r.cap) + ' used',
+        stroke: used >= 0.995 ? RING_DONE : used < 0.34 ? RING_LOW : RING_MID,
+        cap: f > 0.01 ? 'round' : 'butt',
+        dash: (RC * f).toFixed(1) + ' ' + RC.toFixed(1) };
+    });
+
+    // reset calendar: every still-open benefit bucketed by its own countdown
+    const bandSpec = [
+      { head:'This month',    range:'0 – 31 days',    lo:0,   hi:31,
+        headFg:'#b45309', border:'#f3d9b0', bg:'#fffaf2' },
+      { head:'This quarter',  range:'32 – 120 days',  lo:32,  hi:120,
+        headFg:'var(--rc-ink-muted)', border:'var(--rc-silver-200)', bg:'var(--rc-silver-50)' },
+      { head:'This year',     range:'121 – 365 days', lo:121, hi:365,
+        headFg:'var(--rc-brand-700)', border:'var(--rc-brand-200)', bg:'var(--rc-grad-ice)' },
+      { head:'Beyond a year', range:'366 days +',     lo:366, hi:1e9,
+        headFg:'var(--rc-ink-faint)', border:'var(--rc-silver-200)', bg:'var(--rc-silver-50)' }
+    ];
+    // Every countdown on this page is measured from the engine's own as_of, not
+    // from the browser clock — the data is a fixed snapshot, so "16 days left"
+    // must stay 16 days whenever the page is opened.
+    const asOfISO = (this.state.live && this.state.live.as_of) || this.state.asOf;
+    const asOfDate = asOfISO ? new Date(asOfISO + 'T00:00:00') : new Date(2026, 6, 26);
+    const AS_OF_MS = asOfDate.getTime();
+    const resetDay = (days) => {
+      const d = new Date(AS_OF_MS);
+      d.setDate(d.getDate() + days);
+      return d.toLocaleDateString('en-GB', { day:'numeric', month:'short',
+                                             year: days > 200 ? 'numeric' : undefined });
+    };
+    const openRows = V.benefits.filter(b => b.realizable > 0 && b.days != null);
+    const bands = bandSpec.map(d => {
+      const items = openRows
+        .filter(b => b.days >= d.lo && b.days <= d.hi)
+        .sort((a, b) => b.realizable - a.realizable)
+        .slice(0, 4)
+        .map(b => ({ name: b.label, amount: this.money(b.realizable), when: resetDay(b.days) }));
+      return { ...d, items, emptyDisplay: items.length ? 'none' : 'block' };
+    });
+
+    // This panel used to list the other case-study accounts by id. That put six
+    // other people's balances on a signed-in member's screen, so it now compares
+    // against the BOOK AVERAGE instead: a mean over every account, which is the
+    // same aggregate the signed-out page shows and identifies nobody.
+    const book = this.state.book;
+    const myRate = rate;
+    const compareSrc = book
+      ? [{ key:'me',  name:'This account', rate: myRate,
+           face: face, reachable: realizable, mine: true },
+         { key:'avg', name:'Average account', rate: book.capture_rate.mean,
+           face: book.unclaimed.mean, reachable: book.claimable.mean, mine: false }]
+      : [{ key:'me',  name:'This account', rate: myRate,
+           face: face, reachable: realizable, mine: true }];
+    const cardRows = compareSrc.map(c => ({
+      name: c.name,
+      nameFg: c.mine ? 'var(--rc-brand-950)' : 'var(--rc-ink-muted)',
+      rate: Math.round(c.rate * 100 * p) + '%',
+      rateFg: c.rate > 0.6 ? 'var(--rc-accent)'
+        : c.rate > 0.34 ? 'var(--rc-brand-700)' : '#b45309',
+      w: Math.round(c.rate * 100 * p) + '%',
+      fill: c.mine ? fill : 'var(--rc-silver-300)',
+      captured: this.m0(c.face) + ' not claimed',
+      reach: this.m0(c.reachable) + ' worth claiming'
+    }));
+
+    const maxLatent = Math.max(1, ...V.coverage.map(c => c.latent));
+    const coverage = V.coverage.map(c => ({
+      label:c.label, latent: this.m0(c.latent), ev: this.money(c.ev),
+      w: Math.round((c.latent / maxLatent) * 100 * p) + '%'
+    }));
+
+    const collapsed = this.state.collapsed;
+    const sections = [
+      { label:'Overview',   d:'M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z' },
+      { label:'Credits',    d:'M1.5 4.5h13v7h-13zM1.5 7.2h13M3.8 9.6h3' },
+      { label:'Coverage',   d:'M8 1.9l5 1.7v4.1c0 2.6-2.1 4.6-5 6.3-2.9-1.7-5-3.7-5-6.3V3.6z' },
+      { label:'Calendar',   d:'M2.5 3.6h11v9.9h-11zM2.5 6.4h11M5.6 1.9v2.2M10.4 1.9v2.2' },
+      { label:'Statements', d:'M3.6 2.5h8.8v11H3.6zM5.8 5.6h4.4M5.8 8h4.4M5.8 10.4h2.8' }
+    ];
+    const openCount = V.benefits.filter(b => b.face > 0.005 && b.gap !== 'mismatch').length;
+    const badges = { Credits: openCount ? String(openCount) : '',
+                     Calendar: nudges.length ? String(nudges.length) : '' };
+    const sideNav = sections.map(s => {
+      const on = this.state.section === s.label;
+      return { label:s.label, d:s.d, weight: on ? 700 : 500,
+        fg: on ? 'var(--rc-brand-700)' : 'var(--rc-ink-muted)',
+        bg: on ? 'var(--rc-brand-100)' : 'transparent',
+        badge: badges[s.label] || '',
+        badgeDisplay: (badges[s.label] && !collapsed) ? 'inline-block' : 'none',
+        onClick: (e) => { e.preventDefault(); this.setState({ section: s.label }); } };
+    });
+
+    // The tab strip used to switch Cards. It now switches MEMBER — five accounts
+    // chosen by scripts/featured_members.py as the top-scoring example of each
+    // gap pattern, so the demo can show awareness, access, mismatch, an optimizer
+    // and a dormant account against the same engine.
+    // Lounge panel: visits, not dollars. The bar strip is 5 slots because that is
+    // the shape of the panel, not a real entitlement ceiling — the note says so.
+    const lounge = V.benefits.find(b => b.family === 'lounge') || null;
+    const visits = lounge ? Math.round(lounge.captured) : 0;
+    const loungeBars = Array.from({ length: 5 }, (_, i) => ({
+      h: i < visits ? '44px' : '14px',
+      fill: i < visits ? fill : 'var(--rc-silver-200)'
+    }));
+
+    const st = CLAIM_STEPS[this.state.claimStep] || CLAIM_STEPS[0];
+    const barOn = 'linear-gradient(90deg,#bcd4ee,#ffffff)', barOff = 'rgba(255,255,255,.22)';
+
+    // Notes are derived from the benefit being claimed — its own realisable figure,
+    // its own reset date, its own evidence. Lounge rows have no cap, so they get a
+    // visits sentence rather than a dollars-against-a-cycle one.
+    const cb = V.benefits.find(b => b.id === this.state.claim) || null;
+    const cn = cb ? V.nudges.find(n => n.id === cb.id) : null;
+    const resetDate = (days) => {
+      const d = new Date(AS_OF_MS);
+      d.setDate(d.getDate() + days);
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: days >= 170 ? 'numeric' : undefined });
+    };
+    const closeDays = cn ? cn.days : (cb && cb.days != null ? cb.days : null);
+    const closing = closeDays != null ? resetDate(closeDays) : 'the end of the cycle';
+    const notes = cb ? [
+      cb.family === 'lounge'
+        ? 'Activate your pass for the cycle closing ' + closing + '. Lounge access is counted in visits, not dollars — you have taken ' + Math.round(cb.captured) + ', with roughly ' + this.m0(cb.reachable) + ' of access unused.'
+        : 'Apply ' + this.money(cb.realizable) + ' against the cycle closing ' + closing + '. No charge, no new account.',
+      cb.why,
+      cn ? 'One message, roughly five days before ' + closing + ' — and only if a balance remains.'
+         : 'One message before the cycle closes — and only if a balance remains.'
+    ] : ['', '', ''];
+
+    const feeBack = V.fee > 0 ? captured / V.fee : 0;
+    return {
+      surfaceBg: SURFACES[this.props.surface] || SURFACES['Cool silver'],
+      cardBg: (this.props.surface === 'White') ? 'var(--rc-silver-50)' : '#ffffff',
+      sideDisplay: layoutSide ? 'flex' : 'none',
+      sideWidth: collapsed ? '62px' : '236px',
+      labelDisplay: collapsed ? 'none' : 'block',
+      asOfDisplay: collapsed ? 'none' : 'block',
+      collapseCaret: collapsed ? 'rotate(180deg)' : 'rotate(0deg)',
+      collapseTitle: collapsed ? 'Expand sidebar' : 'Collapse sidebar',
+      toggleCollapse: () => this.setState(s => {
+        try { localStorage.setItem('rc-sidebar-collapsed', s.collapsed ? '0' : '1'); } catch (e) {}
+        return { collapsed: !s.collapsed };
+      }),
+      topDisplay: layoutSide ? 'none' : 'flex',
+      chartFill: fill,
+      realizableStr: this.money(realizable * p),
+      reachableStr: this.money(reachable),
+      faceStr: this.money(face),
+      entitledStr: this.money(entitled),
+      capturedStr: this.money(captured),
+      captureRateStr: (rate * 100 * p).toFixed(1) + '%',
+      ringDash: (RING_C * rate * p).toFixed(1) + ' ' + RING_C.toFixed(1),
+      feeStr: this.m0(V.fee),
+      feeBackStr: Math.round(feeBack * 100 * p) + '%',
+      feeBackW: Math.min(100, feeBack * 100 * p) + '%',
+      feeBackFill: barFor(feeBack),
+      feeAfterStr: Math.round((V.fee > 0 ? (captured + realizable) / V.fee : 0) * 100) + '%',
+      waterfall, benefits, nudges, rings, bands, cardRows, coverage, sideNav,
+      memberLine: 'Member ' + V.memberId + ' · ' + V.tier
+        + (V.isLive ? '' : ' · sample data')
+        + (this.state.loading ? ' · loading…' : ''),
+      memberShort: V.memberId,
+      tierLabel: V.tier + (V.isLive ? '' : ' · sample'),
+      initials: String(V.memberId).replace(/[^0-9]/g, '').slice(-2) || 'A',
+      benefitsSubline: V.benefits.length
+        + (V.benefits.length === 1 ? ' benefit' : ' benefits')
+        + ', with the most claimable first. Select any row to see why it is there.',
+      asOfLabel: asOfDate.toLocaleDateString('en-GB',
+        { day:'numeric', month:'long', year:'numeric' }),
+      coverageEmptyDisplay: coverage.length ? 'none' : 'block',
+      nudgeCountLabel: nudges.length + ' of 3 this month',
+      waterfallNote: 'Statement credits only. Lounge access has no dollar limit, so it '
+        + 'is counted in visits and shown on its own.',
+      loungeBars,
+      loungeVisits: visits + (visits === 1 ? ' visit taken' : ' visits taken'),
+      loungeUnused: lounge ? this.m0(lounge.reachable) : '$0',
+      loungeNote: lounge
+        ? lounge.label + ' has no dollar limit — this is counted in visits, not money spent.'
+        : 'No lounge entitlement on this Card.',
+      comparePanelTitle: 'How this compares',
+      comparePanelSub: book
+        ? 'Your share of available benefits claimed, against the average across all '
+          + book.n_members.toLocaleString('en-US') + ' accounts.'
+        : 'Your share of available benefits claimed.',
+      comparePanelNote: book
+        ? 'The comparison is an average over every account. No other account is '
+          + 'named, loaded or shown on this page.'
+        : 'Comparison figures need the engine running.',
+      mismatchToggleLabel: (() => {
+        const n = V.benefits.filter(b => b.gap === 'mismatch').length;
+        if (!n) return '';
+        return this.state.showMismatch
+          ? 'Hide the ' + n + ' not a fit for you'
+          : 'Show all ' + V.benefits.length + ' benefits';
+      })(),
+      toggleMismatch: (e) => { e.preventDefault(); this.setState(s => ({ showMismatch: !s.showMismatch })); },
+      claimOpen: !!this.state.claim,
+      claimBenefit: cb ? cb.label : '',
+      claimStepNo: this.state.claimStep + 1,
+      claimTitle: st.title, claimBody: st.body, claimNoteHead: st.noteHead,
+      claimNote: notes[this.state.claimStep] || notes[0],
+      claimCta: st.cta,
+      claimBar1: barOn,
+      claimBar2: this.state.claimStep >= 1 ? barOn : barOff,
+      claimBar3: this.state.claimStep >= 2 ? barOn : barOff,
+      claimNext: () => this.state.claimStep >= 2
+        ? this.setState({ claim: null, claimStep: 0 })
+        : this.setState(s => ({ claimStep: s.claimStep + 1 })),
+      closeClaim: (e) => { e.preventDefault(); this.setState({ claim: null, claimStep: 0 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

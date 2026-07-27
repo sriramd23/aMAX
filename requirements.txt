@@ -1,0 +1,42 @@
+# Benefit Under-Utilisation Engine (aMAX) — pinned runtime dependencies.
+#
+# Pinned exactly, not floored, because the shipped figures are reproducible
+# claims: the deck quotes a mapping macro-F1 and an AUC to three decimals, and a
+# minor bump in scikit-learn or lightgbm can move them. `pyproject.toml` keeps
+# the loose floors that describe what the code needs; this file describes the
+# environment those numbers came out of.
+#
+# Needs Python 3.11 or 3.12 (see `requires-python` in pyproject.toml), but you
+# should not have to care: the install scripts fetch a private 3.12 rather than
+# using whatever is on the machine. Verified to resolve on both 3.11 and 3.12.
+#
+# Install:  powershell -ExecutionPolicy Bypass -File .\install.ps1   (Windows)
+#           ./install.sh                                             (everything else)
+
+# --- core analytics -------------------------------------------------------
+pandas==3.0.5
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.0
+lightgbm==4.7.0
+rapidfuzz==3.14.5           # descriptor fuzzy-resolution in engine/normalize.py
+PyYAML==6.0.3               # the benefit DSL, config/benefits.yaml
+pyarrow==25.0.0             # parquet — every intermediate table
+
+# --- serving layer --------------------------------------------------------
+fastapi==0.139.2
+uvicorn==0.51.0             # also mounts web/ as the static frontend
+
+# --- evaluation + deck charts ---------------------------------------------
+matplotlib==3.11.1
+nbformat==5.10.4            # eval/build_notebook.py authors eval.ipynb
+nbclient==0.11.0            # ...and executes it
+ipykernel==7.3.0            # the kernel nbclient executes it in
+
+# --- tests ----------------------------------------------------------------
+pytest==9.1.1
+
+# --- optional: fitting the generator to real data -------------------------
+# Only needed for `python -m scripts.fetch_tabformer` (IBM TabFormer from
+# Kaggle). Everything else runs without it; leave it installed, it is small.
+kaggle==2.2.4

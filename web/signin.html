@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · aMAX</title>
+<style>
+  /* Same token block as index.html / dashboard.html. Kept inline rather than
+     imported so this page has no dependency on the Claude Design bundle — it is
+     hand-authored, not synced, and must render with the API down. */
+  :root{
+    --rc-brand-950:#00175a; --rc-brand-900:#002663; --rc-brand-800:#003087;
+    --rc-brand-700:#0f52ba; --rc-brand-600:#0a5cc8; --rc-brand-500:#006fcf;
+    --rc-brand-400:#2e86dc; --rc-brand-300:#7fa9df; --rc-brand-200:#bcd4ee; --rc-brand-100:#e9f1fa;
+    --rc-surface:#ffffff; --rc-surface-raised:#f4f6fa;
+    --rc-ink:#0b1b33; --rc-ink-muted:rgba(11,27,51,.62); --rc-ink-faint:rgba(11,27,51,.42);
+    --rc-hairline:rgba(11,27,51,.10);
+    --rc-accent:#0f7b54; --rc-accent-glow:rgba(15,123,84,.30);
+    --rc-amber:#e0a11b;
+    --rc-silver-50:#fafbfc; --rc-silver-100:#f2f4f7; --rc-silver-200:#e4e8ee;
+    --rc-silver-300:#cfd6e0; --rc-silver-400:#a8b3c2;
+    --rc-grad-action:linear-gradient(135deg,#006fcf 0%,#0f52ba 58%,#003087 100%);
+    --rc-grad-royal:linear-gradient(140deg,#00175a 0%,#003087 36%,#0f52ba 70%,#2e86dc 100%);
+    --rc-grad-silver:linear-gradient(160deg,#ffffff 0%,#f2f4f7 44%,#e4e8ee 78%,#f8fafc 100%);
+    --rc-grad-ice:linear-gradient(180deg,#f6faff 0%,#e9f1fa 100%);
+    --rc-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--rc-silver-100);color:var(--rc-ink);
+    font-family:var(--rc-font);-webkit-font-smoothing:antialiased}
+  a{color:var(--rc-brand-500);text-decoration:none}
+  a:hover{color:var(--rc-brand-700)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  .mark{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;
+    background:var(--rc-grad-action);box-shadow:0 2px 6px rgba(0,48,135,.28)}
+  .word{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--rc-brand-950)}
+  header{background:rgba(255,255,255,.72);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--rc-hairline)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 32px}
+  nav{display:flex;align-items:center;gap:28px;font-size:13.5px;color:var(--rc-ink-muted)}
+  nav a{color:var(--rc-ink-muted)}
+  nav a:hover{color:var(--rc-brand-700)}
+
+  .lede{text-align:center;padding:56px 0 8px}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 10px;
+    border-radius:999px;background:#fff;border:1px solid var(--rc-brand-200);
+    font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--rc-brand-700);box-shadow:0 1px 3px rgba(11,27,51,.06)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--rc-accent);
+    box-shadow:0 0 0 3px var(--rc-accent-glow)}
+  h1{margin:22px 0 12px;font-size:40px;line-height:1.1;letter-spacing:-.026em;
+    font-weight:700;color:var(--rc-brand-950)}
+  .sub{margin:0 auto;max-width:620px;font-size:16px;line-height:1.6;color:var(--rc-ink-muted)}
+
+  .cols{display:grid;grid-template-columns:392px 1fr;gap:22px;padding:40px 0 8px;align-items:start}
+  .card{background:#fff;border:1px solid var(--rc-silver-200);border-radius:18px;
+    box-shadow:0 1px 2px rgba(11,27,51,.05)}
+  .card.pad{padding:26px}
+  .h2{font-size:15px;font-weight:700;color:var(--rc-brand-950)}
+  .h2sub{margin-top:4px;font-size:12.5px;line-height:1.55;color:var(--rc-ink-muted)}
+  label{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--rc-ink-faint);margin:18px 0 7px}
+  input{width:100%;padding:12px 13px;font-family:var(--rc-font);font-size:14px;
+    color:var(--rc-ink);background:var(--rc-silver-50);border:1px solid var(--rc-silver-300);
+    border-radius:10px}
+  input:focus{outline:none;border-color:var(--rc-brand-300);background:#fff;
+    box-shadow:0 0 0 3px rgba(0,111,207,.12)}
+  .btn{display:block;width:100%;margin-top:20px;padding:13px 20px;border:none;border-radius:999px;
+    font-family:var(--rc-font);font-size:14.5px;font-weight:600;color:#fff;cursor:pointer;
+    background:var(--rc-grad-action);box-shadow:0 8px 22px rgba(0,48,135,.24)}
+  .btn:hover{box-shadow:0 12px 28px rgba(0,48,135,.32)}
+  .note{margin-top:16px;padding:12px 13px;border-radius:10px;background:var(--rc-grad-ice);
+    border:1px solid var(--rc-brand-200);font-size:11.5px;line-height:1.55;color:var(--rc-ink-muted)}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+  .pick{display:block;width:100%;text-align:left;padding:15px 16px;border-radius:13px;
+    background:#fff;border:1px solid var(--rc-silver-200);cursor:pointer;
+    font-family:var(--rc-font);transition:transform 180ms cubic-bezier(.2,.7,.2,1),
+    border-color 180ms ease,box-shadow 180ms ease}
+  .pick:hover{transform:translateY(-2px);border-color:var(--rc-brand-300);
+    box-shadow:0 14px 26px -18px rgba(0,48,135,.5)}
+  .pick .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .pick .case{font-size:13.5px;font-weight:700;color:var(--rc-brand-950)}
+  .pill{flex:none;padding:2px 8px;border-radius:999px;font-size:9.5px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--rc-brand-700);
+    background:var(--rc-brand-100)}
+  .pick .head{margin-top:7px;font-size:12px;line-height:1.5;color:var(--rc-ink-muted)}
+  .pick .figs{margin-top:11px;padding-top:10px;border-top:1px solid var(--rc-silver-200);
+    display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--rc-ink-faint);
+    font-variant-numeric:tabular-nums}
+  .pick b{font-weight:700;color:var(--rc-brand-700)}
+  .bar{margin-top:9px;height:5px;border-radius:999px;background:var(--rc-silver-100);overflow:hidden}
+  .bar span{display:block;height:100%;border-radius:999px}
+
+  .stats{margin-top:34px;border-radius:20px;background:var(--rc-grad-silver);
+    border:1px solid var(--rc-silver-200);padding:28px 30px;
+    box-shadow:0 1px 3px rgba(11,27,51,.05),0 20px 40px -32px rgba(0,23,90,.35)}
+  .statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:22px;
+    background:#fff;border:1px solid var(--rc-silver-200);border-radius:14px;overflow:hidden}
+  .stat{padding:20px 22px;border-right:1px solid var(--rc-silver-200)}
+  .stat:last-child{border-right:none}
+  .stat .v{font-size:29px;font-weight:700;letter-spacing:-.028em;line-height:1;
+    background:var(--rc-grad-action);-webkit-background-clip:text;background-clip:text;
+    color:transparent;font-variant-numeric:tabular-nums}
+  .stat .k{margin-top:9px;font-size:12px;line-height:1.5;color:var(--rc-ink-muted)}
+  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:12.5px}
+  th{text-align:right;padding:9px 12px;font-size:10px;font-weight:700;letter-spacing:.11em;
+    text-transform:uppercase;color:var(--rc-ink-faint);border-bottom:1px solid var(--rc-silver-200)}
+  th:first-child,td:first-child{text-align:left}
+  td{text-align:right;padding:11px 12px;border-bottom:1px solid var(--rc-silver-200);
+    font-variant-numeric:tabular-nums;color:var(--rc-ink)}
+  tr:last-child td{border-bottom:none}
+  .privacy{margin-top:16px;display:flex;align-items:flex-start;gap:9px;font-size:11.5px;
+    line-height:1.6;color:var(--rc-ink-faint)}
+  .privacy svg{flex:none;margin-top:1px}
+
+  footer{margin-top:56px;border-top:1px solid var(--rc-hairline);background:#fff}
+  footer .wrap{display:flex;align-items:center;justify-content:space-between;
+    padding:26px 32px;font-size:12.5px;color:var(--rc-ink-faint)}
+  .err{padding:14px 16px;border-radius:12px;background:#fffaf2;border:1px solid #f3d9b0;
+    font-size:12.5px;line-height:1.55;color:#8a4b00}
+  @media (max-width:900px){
+    .cols{grid-template-columns:1fr}
+    .grid,.statgrid{grid-template-columns:1fr}
+    .stat{border-right:none;border-bottom:1px solid var(--rc-silver-200)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="mark">
+        <svg viewBox="0 0 20 20" aria-hidden="true" style="width:15px;height:15px;display:block">
+          <rect x="2.2" y="4.9" width="15.6" height="10.2" rx="2.2" fill="none" stroke="#fff" stroke-width="1.5"></rect>
+          <path d="M2.2 8.5h15.6" stroke="#fff" stroke-width="2"></path>
+          <path d="M5.2 12.4h3.6" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".85"></path>
+        </svg>
+      </span>
+      <span class="word">aMAX</span>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#how">How it works</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="lede">
+    <span class="eyebrow"><span class="dot"></span>Demo sign-in</span>
+    <h1>Open an account and see what is unclaimed.</h1>
+    <p class="sub">This is a demonstration. The form below is not connected to anything — pick one of
+      the sample accounts instead. Each one is a real account from the engine, chosen because it shows
+      a different reason benefits go unused.</p>
+  </div>
+
+  <div class="cols">
+
+    <div class="card pad">
+      <div class="h2">Sign in</div>
+      <div class="h2sub">For illustration only. No credentials are checked, stored or sent anywhere.</div>
+      <form onsubmit="return false">
+        <label for="em">Email</label>
+        <input id="em" type="email" placeholder="you@example.com" autocomplete="off">
+        <label for="pw">Password</label>
+        <input id="pw" type="password" placeholder="••••••••" autocomplete="off">
+        <button class="btn" type="button" id="anyBtn">Continue</button>
+      </form>
+      <div class="note"><strong>Not a real login.</strong> Continue opens the first sample account.
+        This screen exists so the demo has somewhere to switch accounts from — building real
+        authentication is out of scope for the prototype.</div>
+    </div>
+
+    <div class="card pad">
+      <div class="h2">Sample accounts</div>
+      <div class="h2sub">Seven accounts, picked automatically as the clearest example of each pattern
+        the engine finds. Two of them are Gold and Everyday, so you can see the same maths on a
+        smaller card.</div>
+      <div class="grid" id="picks">
+        <div style="grid-column:1/-1;font-size:12.5px;color:var(--rc-ink-faint)">Loading accounts…</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="stats">
+    <div class="h2">Across every account</div>
+    <div class="h2sub" id="statsSub">How much of the benefit value on these cards actually gets used.</div>
+    <div class="statgrid" id="statgrid"></div>
+    <table id="tiers"></table>
+    <div class="privacy">
+      <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M8 1.9l5 1.7v4.1c0 2.6-2.1 4.6-5 6.3-2.9-1.7-5-3.7-5-6.3V3.6z" fill="none"
+              stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path>
+      </svg>
+      <span id="privacyNote">These are totals and averages over every account. Nothing here identifies
+        a person, and no individual transaction, name or balance is shown.</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span id="footDate">aMAX · Amex Benefits Engine</span>
+    <span style="display:flex;gap:22px">
+      <a href="index.html" style="color:var(--rc-ink-faint)">Home</a>
+      <a href="dashboard.html" style="color:var(--rc-ink-faint)">Dashboard</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var usd0 = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
+  var pct  = function (v) { return Math.round(v * 100) + '%'; };
+  var esc  = function (s) { return String(s).replace(/[&<>"]/g, function (c) {
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); };
+
+  var CASE_LABEL = {
+    awareness:'Did not know', access:'Never signed up', mismatch:'Wrong card for them',
+    optimizer:'Uses it well', dormant:'Barely uses it',
+    gold:'Gold card', everyday:'Everyday card'
+  };
+  // Same three stages as the dashboard: barely used / under way / done. No red —
+  // an unclaimed benefit is money still available, not a mistake.
+  function barColour(rate) {
+    if (rate >= 0.995) return 'linear-gradient(90deg,#0f7b54,#12996a)';
+    if (rate < 0.34)   return 'linear-gradient(90deg,#e0a11b,#f0b840)';
+    return 'linear-gradient(90deg,#006fcf,#0f52ba)';
+  }
+
+  var first = null;
+
+  fetch('/members/featured')
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (j) {
+      var f = (j && j.featured) || [];
+      if (!f.length) throw new Error('empty');
+      first = f[0].member_id;
+      document.getElementById('picks').innerHTML = f.map(function (m) {
+        return '<button class="pick" data-id="' + esc(m.member_id) + '">'
+          + '<div class="top"><span class="case">' + esc(CASE_LABEL[m.case] || m.case) + '</span>'
+          + '<span class="pill">' + esc(m.tier) + '</span></div>'
+          + '<div class="head">' + esc(m.headline) + '</div>'
+          + '<div class="bar"><span style="width:' + Math.round(m.capture_rate * 100) + '%;'
+          + 'background:' + barColour(m.capture_rate) + '"></span></div>'
+          + '<div class="figs"><span>' + pct(m.capture_rate) + ' claimed</span>'
+          + '<span><b>' + usd0(m.face) + '</b> unclaimed</span></div>'
+          + '</button>';
+      }).join('');
+      Array.prototype.forEach.call(document.querySelectorAll('.pick'), function (b) {
+        b.addEventListener('click', function () {
+          location.href = 'dashboard.html?member=' + encodeURIComponent(b.dataset.id);
+        });
+      });
+    })
+    .catch(function () {
+      document.getElementById('picks').innerHTML =
+        '<div class="err" style="grid-column:1/-1"><strong>The engine is not running.</strong> '
+        + 'Start it with <code>python run.py serve</code> and reload. '
+        + 'You can still <a href="dashboard.html">open the dashboard</a> — it falls back to a '
+        + 'built-in sample account.</div>';
+    });
+
+  document.getElementById('anyBtn').addEventListener('click', function () {
+    location.href = first ? 'dashboard.html?member=' + encodeURIComponent(first) : 'dashboard.html';
+  });
+
+  fetch('/portfolio/summary')
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (s) {
+      var d = s.member_distribution || {};
+      if (!d.n_members) throw new Error('no distribution');
+      var cells = [
+        [usd0(d.unclaimed.mean),  'unclaimed on the average account'],
+        [usd0(d.unclaimed.max),   'unclaimed on the account with the most left'],
+        [pct(d.capture_rate.mean), 'of the benefit value on a card is actually claimed'],
+        [pct(d.share_claiming_nothing), 'of accounts have claimed nothing at all this year']
+      ];
+      document.getElementById('statgrid').innerHTML = cells.map(function (c) {
+        return '<div class="stat"><div class="v">' + c[0] + '</div><div class="k">' + c[1] + '</div></div>';
+      }).join('');
+      var when = s.as_of
+        ? new Date(s.as_of + 'T00:00:00').toLocaleDateString('en-GB',
+            { day:'numeric', month:'long', year:'numeric' })
+        : '';
+      document.getElementById('statsSub').textContent =
+        'Across ' + d.n_members.toLocaleString('en-US') + ' accounts'
+        + (when ? ', as of ' + when : '') + '.';
+      if (when) document.getElementById('footDate').textContent =
+        'aMAX · Amex Benefits Engine · figures as of ' + when;
+
+      var rows = (d.by_tier || []).map(function (t) {
+        return '<tr><td style="font-weight:600;text-transform:capitalize">' + esc(t.tier) + '</td>'
+          + '<td>' + t.n_members.toLocaleString('en-US') + '</td>'
+          + '<td>' + pct(t.avg_capture_rate) + '</td>'
+          + '<td>' + usd0(t.avg_unclaimed) + '</td>'
+          + '<td>' + usd0(t.max_unclaimed) + '</td>'
+          + '<td><b style="color:var(--rc-accent)">' + usd0(t.avg_claimable) + '</b></td></tr>';
+      }).join('');
+      document.getElementById('tiers').innerHTML =
+        '<tr><th>Card</th><th>Accounts</th><th>Claimed</th><th>Avg unclaimed</th>'
+        + '<th>Most unclaimed</th><th>Avg worth claiming</th></tr>' + rows;
+    })
+    .catch(function () {
+      document.getElementById('statgrid').innerHTML =
+        '<div class="err" style="grid-column:1/-1">Portfolio figures need the engine running '
+        + '(<code>python run.py serve</code>).</div>';
+      document.getElementById('privacyNote').textContent =
+        'These would be totals and averages over every account — nothing identifying a person.';
+    });
+})();
+</script>
+</body>
+</html>

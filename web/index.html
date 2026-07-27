@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/design-system-b8b40606-3de3-4eea-bb07-6dbc5fceb23a/_ds_bundle.css">
+  <link rel="stylesheet" href="_ds/design-system-b8b40606-3de3-4eea-bb07-6dbc5fceb23a/styles.css">
+  <script src="_ds/design-system-b8b40606-3de3-4eea-bb07-6dbc5fceb23a/_ds_bundle.js"></script>
+  <style>
+    /* ---- aMAX light theme: white / silver-grey page, Amex-blue → sapphire → royal accents.
+       Page tokens go light; the card-metal tokens stay deep sapphire so the intro card
+       reads as a dark contrast moment against the white page. ---- */
+    :root{
+      --rc-brand-950:#00175a; --rc-brand-900:#002663; --rc-brand-800:#003087;
+      --rc-brand-700:#0f52ba; --rc-brand-600:#0a5cc8; --rc-brand-500:#006fcf;
+      --rc-brand-400:#2e86dc; --rc-brand-300:#7fa9df; --rc-brand-200:#bcd4ee; --rc-brand-100:#e9f1fa;
+      --rc-surface:#ffffff; --rc-surface-raised:#f4f6fa;
+      --rc-ink:#0b1b33; --rc-ink-muted:rgba(11,27,51,.62); --rc-ink-faint:rgba(11,27,51,.42);
+      --rc-hairline:rgba(11,27,51,.10);
+      --rc-accent:#0f7b54; --rc-accent-glow:rgba(15,123,84,.30);
+      /* silver ramp */
+      --rc-silver-50:#fafbfc; --rc-silver-100:#f2f4f7; --rc-silver-200:#e4e8ee;
+      --rc-silver-300:#cfd6e0; --rc-silver-400:#a8b3c2;
+      /* gradients, rebuilt on the blue triad */
+      --rc-grad-action:linear-gradient(135deg,#006fcf 0%,#0f52ba 58%,#003087 100%);
+      --rc-grad-royal:linear-gradient(140deg,#00175a 0%,#003087 36%,#0f52ba 70%,#2e86dc 100%);
+      --rc-grad-silver:linear-gradient(160deg,#ffffff 0%,#f2f4f7 44%,#e4e8ee 78%,#f8fafc 100%);
+      --rc-grad-ice:linear-gradient(180deg,#f6faff 0%,#e9f1fa 100%);
+      /* Card metal — sapphire slab, lit for a BRIGHT room. The ramp is lifted off
+         near-black so the card reads as deep polished blue against white rather
+         than a hole in the page, and the reflected room is a light interior. */
+      --rc-metal-1:#061433; --rc-metal-2:#0a2350; --rc-metal-3:#123a80;
+      --rc-metal-4:#1550b0; --rc-metal-5:#0e2f6e; --rc-metal-6:#081c46; --rc-metal-7:#051029;
+      /* one bright horizon in an otherwise deep reflection — a polished slab in a
+         bright room, which is what earns contrast against a white page */
+      --rc-env-dark:#050d1c; --rc-env-mid:#122a55; --rc-env-blue:#2a5ca8;
+      --rc-env-glow:#9dc0ec; --rc-env-hot:#ffffff;
+      --rc-rim-hi:#f4f7fd; --rc-rim-mid:#8ba3c9; --rc-rim-lo:#5d749c;
+    }
+    html,body{margin:0;padding:0;background:var(--rc-silver-100);color:var(--rc-ink);
+      font-family:var(--rc-font);-webkit-font-smoothing:antialiased;}
+    a{color:var(--rc-brand-500);text-decoration:none;}
+    a:hover{color:var(--rc-brand-700);}
+    /* Light-theme adapter: three DS component styles hardcode dark-surface values
+       that no token can reach (they were authored for #0a0a0b). Retarget them. */
+    /* The card's specular / holo layers are screen + color-dodge blends. The faces
+       are not stacking contexts, so on a light page those layers blended against
+       WHITE and blew the slab out. Isolating each face confines the blend group to
+       the face's own metal ramp — correct lighting on any background, no repaint cost. */
+    .rc-card-face{isolation:isolate}
+    .rc-block{border-color:var(--rc-silver-300);background:#fff}
+    .rc-block:hover{border-color:var(--rc-brand-300);color:var(--rc-brand-700)}
+    .rc-stat strong{color:var(--rc-brand-700)}
+    .rc-cta{box-shadow:0 8px 24px rgba(0,48,135,.26)}
+    .rc-cta:hover{box-shadow:0 12px 30px rgba(0,48,135,.34)}
+    @keyframes rcDrift1{0%,100%{transform:translate(0,0)}50%{transform:translate(50px,-30px)}}
+    @keyframes rcDrift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,40px)}}
+    @keyframes rcDrift3{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-40px)}}
+    @keyframes rcGlowIn{to{opacity:1}}
+    @keyframes rcReveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes rcPulseDot{0%,100%{opacity:.4}50%{opacity:1}}
+  </style>
+</helmet>
+
+<div style="position:relative;min-height:100vh;background:var(--rc-silver-100);overflow-x:hidden">
+
+  <div style="position:fixed;inset:0;z-index:1000;display:{{overlayDisplay}};align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(178deg,#ffffff 0%,#f7f9fc 42%,#eaeef5 78%,#dfe5ee 100%);transform:{{overlayTransform}};transition:transform 640ms cubic-bezier(.5,0,.75,0);will-change:transform">
+    <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 24% 10%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 46%),radial-gradient(115% 78% at 50% 118%,rgba(0,48,135,.09) 0%,rgba(0,48,135,0) 58%)"></div>
+    <div aria-hidden="true" style="position:absolute;width:760px;height:760px;border-radius:50%;pointer-events:none;opacity:0;animation:rcGlowIn 900ms ease-out forwards;background:radial-gradient(circle,rgba(0,111,207,.15) 0%,rgba(15,82,186,.07) 38%,rgba(15,82,186,0) 66%);animation:rcGlowIn 900ms ease-out forwards,rcDrift3 22s ease-in-out infinite"></div>
+    <div aria-hidden="true" style="position:absolute;width:520px;height:230px;top:calc(50% - 470px);border-radius:50%;pointer-events:none;background:radial-gradient(ellipse,rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 70%);animation:rcDrift1 26s ease-in-out infinite"></div>
+    <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 220px 90px rgba(190,201,216,.32)"></div>
+
+    <a href="#" onClick="{{skip}}" style="position:absolute;top:20px;right:24px;z-index:3;font-size:13px;letter-spacing:.04em;color:var(--rc-ink-faint);padding:6px 12px;background:rgba(255,255,255,.7);border:1px solid var(--rc-silver-300);border-radius:999px" style-hover="color:var(--rc-brand-700);border-color:var(--rc-brand-300)">Skip</a>
+
+    <div style="position:relative;z-index:2">
+      <span aria-hidden="true" style="position:absolute;left:50%;top:calc(100% + 34px);width:420px;height:26px;margin-left:-210px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,23,90,.16) 0%,rgba(0,23,90,0) 72%)"></span>
+      <x-import component-from-global-scope="ReclaimUI.IntroCard" wordmark="aMAX" subtitle="Amex Benefits Engine" value="$2,984" status="Reading history…" backText="Turn your spending history into every benefit you're owed." hint-size="340px,214px"></x-import>
+    </div>
+
+    <div aria-hidden="true" style="position:absolute;left:50%;bottom:14%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--rc-ink-faint)">
+      <span style="width:5px;height:5px;border-radius:50%;background:var(--rc-accent);animation:rcPulseDot 1.6s ease-in-out infinite"></span>Reconciling your Card
+    </div>
+  </div>
+
+  <div aria-hidden="true" style="position:absolute;inset:0 0 auto 0;height:760px;pointer-events:none;background:radial-gradient(1200px 520px at 50% -12%,rgba(0,111,207,.16),rgba(242,244,247,0) 62%)"></div>
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
+    <span style="position:absolute;width:560px;height:560px;left:-8%;top:-12%;border-radius:50%;filter:blur(80px);opacity:.5;background:radial-gradient(circle,rgba(188,212,238,.9),transparent 70%);animation:rcDrift1 20s ease-in-out infinite"></span>
+    <span style="position:absolute;width:440px;height:440px;right:-6%;top:6%;border-radius:50%;filter:blur(80px);opacity:.45;background:radial-gradient(circle,rgba(233,241,250,.95),transparent 70%);animation:rcDrift2 24s ease-in-out infinite"></span>
+  </div>
+
+  <div style="position:relative;z-index:1">
+
+    <div style="opacity:0;animation:{{revealAnim}} 620ms cubic-bezier(.2,.7,.2,1) both;animation-delay:0ms;background:rgba(255,255,255,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--rc-hairline)">
+      <div style="max-width:1180px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--rc-grad-action);box-shadow:0 2px 6px rgba(0,48,135,.28)">
+            <svg viewBox="0 0 20 20" aria-hidden="true" style="width:15px;height:15px;display:block">
+              <rect x="2.2" y="4.9" width="15.6" height="10.2" rx="2.2" fill="none" stroke="#fff" stroke-width="1.5"></rect>
+              <path d="M2.2 8.5h15.6" stroke="#fff" stroke-width="2"></path>
+              <path d="M5.2 12.4h3.6" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".85"></path>
+            </svg>
+          </span>
+          <span style="font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--rc-brand-950)">aMAX</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:28px;font-size:13.5px;color:var(--rc-ink-muted)">
+          <a href="#facts" style="color:var(--rc-ink-muted)" style-hover="color:var(--rc-brand-700)">Why it happens</a>
+          <a href="#how" style="color:var(--rc-ink-muted)" style-hover="color:var(--rc-brand-700)">How it works</a>
+          <a href="signin.html" style="color:var(--rc-ink-muted)" style-hover="color:var(--rc-brand-700)">Dashboard</a>
+          <a href="signin.html" style="padding:8px 18px;border-radius:999px;font-weight:600;font-size:13px;color:#fff;background:var(--rc-grad-action);box-shadow:0 4px 14px rgba(0,48,135,.22)" style-hover="color:#fff">Sign in</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="max-width:900px;margin:0 auto;padding:104px 32px 40px;text-align:center">
+      <div style="opacity:0;animation:{{revealAnim}} 620ms cubic-bezier(.2,.7,.2,1) both;animation-delay:90ms;display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 10px;border-radius:999px;background:#fff;border:1px solid var(--rc-brand-200);box-shadow:0 1px 3px rgba(11,27,51,.06)">
+        <span style="width:6px;height:6px;border-radius:50%;background:var(--rc-accent);box-shadow:0 0 0 3px var(--rc-accent-glow)"></span>
+        <span style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rc-brand-700)">Amex Benefits Engine</span>
+      </div>
+      <h1 style="opacity:0;animation:{{revealAnim}} 620ms cubic-bezier(.2,.7,.2,1) both;animation-delay:170ms;margin:24px 0 20px;font-size:56px;line-height:1.08;letter-spacing:-.028em;font-weight:700;color:var(--rc-brand-950);text-wrap:balance">You have already paid for these benefits.<br><span style="background:var(--rc-grad-action);-webkit-background-clip:text;background-clip:text;color:transparent">Let us make certain you use them.</span></h1>
+      <p style="opacity:0;animation:{{revealAnim}} 620ms cubic-bezier(.2,.7,.2,1) both;animation-delay:250ms;margin:0 auto 34px;max-width:620px;font-size:17px;line-height:1.65;color:var(--rc-ink-muted);text-wrap:pretty">aMAX reconciles your Card transaction history against every credit, lounge entitlement and protection on your account, then presents what remains available to you — the amount, the reason, and the date it resets.</p>
+      <div style="opacity:0;animation:{{revealAnim}} 620ms cubic-bezier(.2,.7,.2,1) both;animation-delay:330ms;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap">
+        <a href="signin.html" style="display:inline-block;padding:15px 32px;border-radius:999px;font-size:15px;font-weight:600;color:#fff;background:var(--rc-grad-action);box-shadow:0 10px 26px rgba(0,48,135,.26);transition:transform 160ms ease,box-shadow 160ms ease" style-hover="color:#fff;transform:translateY(-1px);box-shadow:0 14px 32px rgba(0,48,135,.34)">See my benefits</a>
+        <a href="#how" style="display:inline-block;padding:15px 28px;border-radius:999px;font-size:15px;font-weight:600;color:var(--rc-brand-700);background:#fff;border:1px solid var(--rc-silver-300)" style-hover="color:var(--rc-brand-700);border-color:var(--rc-brand-300)">How the maths works</a>
+      </div>
+      <div style="opacity:0;animation:{{revealAnim}} 620ms cubic-bezier(.2,.7,.2,1) both;animation-delay:410ms;margin-top:22px;font-size:13.5px;color:var(--rc-ink-faint)"><strong style="color:var(--rc-brand-700);font-weight:700;font-variant-numeric:tabular-nums">{{heroStat}}</strong> unclaimed on the average Platinum account, found in seconds</div>
+    </div>
+
+    <div id="facts" style="opacity:0;animation:{{revealAnim}} 620ms cubic-bezier(.2,.7,.2,1) both;animation-delay:480ms;max-width:1180px;margin:36px auto 0;padding:0 32px">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);background:var(--rc-grad-silver);border:1px solid var(--rc-silver-200);border-radius:18px;box-shadow:0 1px 3px rgba(11,27,51,.05),0 20px 40px -32px rgba(0,23,90,.35);overflow:hidden">
+        <div style="padding:28px 26px;border-right:1px solid var(--rc-silver-200)">
+          <div style="font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1;background:var(--rc-grad-action);-webkit-background-clip:text;background-clip:text;color:transparent">23%</div>
+          <div style="margin-top:10px;font-size:13px;line-height:1.5;color:var(--rc-ink-muted)">of the benefit value on these Cards is actually claimed</div>
+        </div>
+        <div style="padding:28px 26px;border-right:1px solid var(--rc-silver-200)">
+          <div style="font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1;background:var(--rc-grad-action);-webkit-background-clip:text;background-clip:text;color:transparent">52%</div>
+          <div style="margin-top:10px;font-size:13px;line-height:1.5;color:var(--rc-ink-muted)">of what goes unclaimed is simply not knowing — the habit was there, the benefit was not</div>
+        </div>
+        <div style="padding:28px 26px;border-right:1px solid var(--rc-silver-200)">
+          <div style="font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1;background:var(--rc-grad-action);-webkit-background-clip:text;background-clip:text;color:transparent">22</div>
+          <div style="margin-top:10px;font-size:13px;line-height:1.5;color:var(--rc-ink-muted)">benefits reconciled every day — 14 Platinum, 5 Gold, 3 Everyday</div>
+        </div>
+        <div style="padding:28px 26px">
+          <div style="font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1;background:var(--rc-grad-action);-webkit-background-clip:text;background-clip:text;color:transparent">3</div>
+          <div style="margin-top:10px;font-size:13px;line-height:1.5;color:var(--rc-ink-muted)">prompts a month, at most. We would rather say nothing than say something twice</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="how" style="max-width:1180px;margin:0 auto;padding:96px 32px 0">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:28px">
+        <div>
+          <div style="font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--rc-brand-500);margin-bottom:12px">Three figures, not one</div>
+          <h2 style="margin:0;font-size:32px;line-height:1.2;letter-spacing:-.02em;font-weight:700;color:var(--rc-brand-950)">We only ever show you the number you could genuinely have kept.</h2>
+        </div>
+        <div style="flex:none;max-width:280px;font-size:13.5px;line-height:1.6;color:var(--rc-ink-muted)">Most benefit trackers quote the headline entitlement. It is a large number and an unkind one — it counts value your own spending never had a route to.</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+        <div style="background:#fff;border:1px solid var(--rc-silver-200);border-radius:16px;padding:26px;box-shadow:0 1px 2px rgba(11,27,51,.05)">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+            <span style="display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--rc-silver-100);border:1px solid var(--rc-silver-200);font-size:11px;font-weight:700;color:var(--rc-ink-faint)">1</span>
+            <span style="font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rc-ink-faint)">Entitled</span>
+          </div>
+          <div style="font-size:15px;font-weight:600;color:var(--rc-brand-950);margin-bottom:8px">Everything on the card</div>
+          <p style="margin:0;font-size:13.5px;line-height:1.6;color:var(--rc-ink-muted)">The full face value of every credit and entitlement your annual fee buys. We compute it, and then we set it aside.</p>
+          <div style="margin-top:20px;height:8px;border-radius:999px;background:var(--rc-silver-200)"></div>
+        </div>
+        <div style="background:#fff;border:1px solid var(--rc-brand-200);border-radius:16px;padding:26px;box-shadow:0 1px 2px rgba(11,27,51,.05),0 18px 34px -28px rgba(0,48,135,.5)">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+            <span style="display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--rc-brand-100);border:1px solid var(--rc-brand-200);font-size:11px;font-weight:700;color:var(--rc-brand-700)">2</span>
+            <span style="font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rc-brand-700)">Reachable</span>
+          </div>
+          <div style="font-size:15px;font-weight:600;color:var(--rc-brand-950);margin-bottom:8px">What your spending could have caught</div>
+          <p style="margin:0;font-size:13.5px;line-height:1.6;color:var(--rc-ink-muted)">A travel credit is worthless to somebody who does not travel. We keep only the value your actual behaviour had a route to.</p>
+          <div style="margin-top:20px;height:8px;border-radius:999px;background:var(--rc-silver-200);overflow:hidden"><span style="display:block;width:38%;height:100%;background:var(--rc-grad-action)"></span></div>
+        </div>
+        <div style="background:var(--rc-grad-royal);border-radius:16px;padding:26px;box-shadow:0 18px 40px -26px rgba(0,23,90,.7)">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+            <span style="display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font-size:11px;font-weight:700;color:#fff">3</span>
+            <span style="font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rc-brand-200)">Realisable</span>
+          </div>
+          <div style="font-size:15px;font-weight:600;color:#fff;margin-bottom:8px">The figure we put in front of you</div>
+          <p style="margin:0;font-size:13.5px;line-height:1.6;color:rgba(233,241,250,.78)">Reachable value weighted by how likely you are to act on it. Conservative by design — we would rather under-promise and be right.</p>
+          <div style="margin-top:20px;height:8px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden"><span style="display:block;width:27%;height:100%;background:linear-gradient(90deg,#bcd4ee,#ffffff)"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="max-width:1180px;margin:0 auto;padding:80px 32px 0">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <x-import component-from-global-scope="ReclaimUI.ContentBlock" hint-size="100%,200px">Unclaimed credits — illustration</x-import>
+        <x-import component-from-global-scope="ReclaimUI.ContentBlock" hint-size="100%,200px">Coverage you already have — illustration</x-import>
+      </div>
+    </div>
+
+    <div style="max-width:1180px;margin:0 auto;padding:80px 32px 96px">
+      <div style="position:relative;overflow:hidden;border-radius:22px;background:var(--rc-grad-royal);padding:56px 48px;text-align:center;box-shadow:0 30px 60px -34px rgba(0,23,90,.75)">
+        <span aria-hidden="true" style="position:absolute;width:520px;height:520px;left:-6%;bottom:-60%;border-radius:50%;filter:blur(70px);opacity:.45;background:radial-gradient(circle,rgba(46,134,220,.9),transparent 70%)"></span>
+        <div style="position:relative">
+          <h2 style="margin:0 0 14px;font-size:34px;line-height:1.18;letter-spacing:-.022em;font-weight:700;color:#fff">Your benefits reconcile in under a second.</h2>
+          <p style="margin:0 auto 28px;max-width:520px;font-size:15.5px;line-height:1.65;color:rgba(233,241,250,.8)">Connect the Card you already hold. No new account, no statement uploads, no advice you did not ask for.</p>
+          <a href="signin.html" style="display:inline-block;padding:15px 34px;border-radius:999px;font-size:15px;font-weight:600;color:var(--rc-brand-900);background:linear-gradient(160deg,#ffffff,#e4e8ee);box-shadow:0 10px 26px rgba(0,10,40,.4)" style-hover="color:var(--rc-brand-900)">Open my dashboard</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid var(--rc-hairline);background:#fff">
+      <div style="max-width:1180px;margin:0 auto;padding:26px 32px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--rc-ink-faint)">
+        <span>aMAX · Amex Benefits Engine · figures as of 26 July 2026</span>
+        <span style="display:flex;gap:22px"><a href="#facts" style="color:var(--rc-ink-faint)">Method</a><a href="#how" style="color:var(--rc-ink-faint)">Definitions</a><a href="dashboard.html" style="color:var(--rc-ink-faint)">Dashboard</a></span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { exiting: false, gone: false, revealed: false, stat: 0 };
+
+  componentDidMount() {
+    this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.t1 = setTimeout(() => this.exit(), this.reduced ? 900 : 4200);
+  }
+  componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); }
+
+  exit() {
+    if (this.state.exiting) return;
+    this.setState({ exiting: true, revealed: true });
+    this.count();
+    this.t2 = setTimeout(() => this.setState({ gone: true }), 700);
+  }
+
+  count() {
+    const target = 1320, dur = 1100, t0 = performance.now();   // mean Platinum unclaimed
+    const step = (ts) => {
+      const p = Math.min((ts - t0) / dur, 1);
+      this.setState({ stat: Math.round(target * (1 - Math.pow(1 - p, 3))) });
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    setTimeout(() => { if (this.state.stat === 0) this.setState({ stat: target }); }, 700);
+  }
+
+  renderVals() {
+    return {
+      skip: (e) => { e.preventDefault(); this.exit(); },
+      overlayTransform: this.state.exiting ? 'translateY(-118%) rotate(-2deg)' : 'none',
+      overlayDisplay: this.state.gone ? 'none' : 'flex',
+      revealAnim: this.state.revealed ? 'rcReveal' : 'none',
+      heroStat: '$' + this.state.stat.toLocaleString()
+    };
+  }
+}
+</script>
+</body>
+</html>

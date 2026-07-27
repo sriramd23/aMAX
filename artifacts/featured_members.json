@@ -1,0 +1,110 @@
+{
+  "as_of": "2026-07-26",
+  "featured": [
+    {
+      "member_id": "M000053",
+      "case": "awareness",
+      "tier": "platinum",
+      "headline": "The habit was there; the benefit was not known",
+      "why_this_member": "100% of this member's unclaimed value is awareness gap, with $476 realizable \u2014 the case a nudge is actually built for.",
+      "capture_rate": 0.472,
+      "face": 1254.45,
+      "realizable": 475.67,
+      "gap_share": {
+        "awareness": 1.0,
+        "access": 0.0,
+        "mismatch": 0.0
+      }
+    },
+    {
+      "member_id": "M000315",
+      "case": "access",
+      "tier": "platinum",
+      "headline": "Eligible, interested, never enrolled",
+      "why_this_member": "$854 sits behind an enrolment step that was never completed. No amount of reminding about the credit fixes a broken enrolment flow.",
+      "capture_rate": 0.294,
+      "face": 1354.07,
+      "realizable": 43.27,
+      "gap_share": {
+        "awareness": 0.23,
+        "access": 0.63,
+        "mismatch": 0.14
+      }
+    },
+    {
+      "member_id": "M001772",
+      "case": "mismatch",
+      "tier": "platinum",
+      "headline": "Wrong product, not a wrong member",
+      "why_this_member": "75% of the shortfall has no route through this member's own behaviour. We suppress these from the nudge feed and route them to the product team instead.",
+      "capture_rate": 0.008,
+      "face": 1844.2,
+      "realizable": 31.79,
+      "gap_share": {
+        "awareness": 0.095,
+        "access": 0.152,
+        "mismatch": 0.753
+      }
+    },
+    {
+      "member_id": "M000042",
+      "case": "optimizer",
+      "tier": "platinum",
+      "headline": "Already capturing most of it",
+      "why_this_member": "77% capture rate. The honest control case \u2014 the engine should have little to say, and says little.",
+      "capture_rate": 0.769,
+      "face": 497.99,
+      "realizable": 109.73,
+      "gap_share": {
+        "awareness": 1.0,
+        "access": 0.0,
+        "mismatch": 0.0
+      }
+    },
+    {
+      "member_id": "M002091",
+      "case": "dormant",
+      "tier": "platinum",
+      "headline": "Paying the fee, using almost none of it",
+      "why_this_member": "4% capture rate against $1,860 entitled. The largest single opportunity and the hardest to move.",
+      "capture_rate": 0.038,
+      "face": 1977.14,
+      "realizable": 71.25,
+      "gap_share": {
+        "awareness": 0.446,
+        "access": 0.15,
+        "mismatch": 0.405
+      }
+    },
+    {
+      "member_id": "M003520",
+      "case": "gold",
+      "tier": "gold",
+      "headline": "The same engine on a gold account",
+      "why_this_member": "A gold account carries fewer benefits and a smaller fee, so the numbers are smaller \u2014 30% capture. The maths does not change.",
+      "capture_rate": 0.297,
+      "face": 167.92,
+      "realizable": 29.1,
+      "gap_share": {
+        "awareness": 1.0,
+        "access": 0.0,
+        "mismatch": 0.0
+      }
+    },
+    {
+      "member_id": "M001839",
+      "case": "everyday",
+      "tier": "everyday",
+      "headline": "The same engine on a everyday account",
+      "why_this_member": "A everyday account carries fewer benefits and a smaller fee, so the numbers are smaller \u2014 8% capture. The maths does not change.",
+      "capture_rate": 0.082,
+      "face": 237.79,
+      "realizable": 99.13,
+      "gap_share": {
+        "awareness": 1.0,
+        "access": 0.0,
+        "mismatch": 0.0
+      }
+    }
+  ]
+}

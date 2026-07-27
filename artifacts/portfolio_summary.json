@@ -1,0 +1,305 @@
+{
+  "as_of": "2026-07-26",
+  "n_members": 5000,
+  "portfolio": {
+    "entitled": 10300362.8,
+    "captured": 2399241.5,
+    "face": 7901120.92,
+    "reachable": 1235668.67,
+    "realizable": 327174.20999999996
+  },
+  "lounge": {
+    "face": 269091.06,
+    "reachable": 269091.06,
+    "realizable": 155707.61000000002
+  },
+  "face_decomposition": {
+    "awareness": 4286622.13,
+    "access": 1629549.86,
+    "mismatch": 2254039.99
+  },
+  "protection": {
+    "latent_coverage": 8046918.45,
+    "expected_value": 1190518.17
+  },
+  "member_distribution": {
+    "n_members": 5000,
+    "unclaimed": {
+      "mean": 715.16,
+      "median": 259.0,
+      "p90": 1589.79,
+      "max": 1977.14
+    },
+    "claimed": {
+      "mean": 201.65,
+      "median": 88.08,
+      "p90": 658.29,
+      "max": 1429.99
+    },
+    "claimable": {
+      "mean": 36.2,
+      "median": 6.05,
+      "p90": 117.02,
+      "max": 491.98
+    },
+    "capture_rate": {
+      "mean": 0.2174,
+      "median": 0.1601,
+      "max": 0.9235
+    },
+    "share_claiming_nothing": 0.1182,
+    "by_tier": [
+      {
+        "tier": "platinum",
+        "n_members": 2314,
+        "avg_unclaimed": 1320.16,
+        "max_unclaimed": 1977.14,
+        "avg_claimable": 74.32,
+        "avg_capture_rate": 0.2275
+      },
+      {
+        "tier": "everyday",
+        "n_members": 1056,
+        "avg_unclaimed": 207.62,
+        "max_unclaimed": 259.0,
+        "avg_claimable": 3.77,
+        "avg_capture_rate": 0.1865
+      },
+      {
+        "tier": "gold",
+        "n_members": 1630,
+        "avg_unclaimed": 185.09,
+        "max_unclaimed": 289.0,
+        "avg_claimable": 3.11,
+        "avg_capture_rate": 0.2232
+      }
+    ]
+  },
+  "engagement_rate_ge3": 0.5277840780222273,
+  "attribution_greedy_stranded": 2054.95,
+  "by_benefit": [
+    {
+      "benefit_id": "plat_hotel_fhr",
+      "entitled": 1369708.98,
+      "captured": 290218.17,
+      "face": 1079490.81,
+      "reachable": 64354.99,
+      "breakage_rate": 0.788,
+      "label": "Fine Hotels & Resorts / prepaid hotel credit",
+      "tier": "platinum"
+    },
+    {
+      "benefit_id": "plat_airline_incidental",
+      "entitled": 456620.42,
+      "captured": 90637.18,
+      "face": 365983.24,
+      "reachable": 47383.67,
+      "breakage_rate": 0.802,
+      "label": "Airline incidental fee credit",
+      "tier": "platinum"
+    },
+    {
+      "benefit_id": "plat_resy_dining",
+      "entitled": 505000.0,
+      "captured": 174936.06,
+      "face": 330063.94,
+      "reachable": 45652.42,
+      "breakage_rate": 0.654,
+      "label": "Resy restaurant dining credit",
+      "tier": "platinum"
+    },
+    {
+      "benefit_id": "plat_digital_ent",
+      "entitled": 395547.67,
+      "captured": 76170.71,
+      "face": 319376.99,
+      "reachable": 74173.88,
+      "breakage_rate": 0.807,
+      "label": "Digital entertainment credit",
+      "tier": "platinum"
+    },
+    {
+      "benefit_id": "plat_clear_plus",
+      "entitled": 431506.38,
+      "captured": 115606.84,
+      "face": 315899.54,
+      "reachable": 21951.52,
+      "breakage_rate": 0.732,
+      "label": "CLEAR Plus membership credit",
+      "tier": "platinum"
+    },
+    {
+      "benefit_id": "plat_saks",
+      "entitled": 228285.04,
+      "captured": 37122.88,
+      "face": 191162.14,
+      "reachable": 111923.52,
+      "breakage_rate": 0.837,
+      "label": "Saks Fifth Avenue credit",
+      "tier": "platinum"
+    },
+    {
+      "benefit_id": "plat_uber_cash",
+      "entitled": 237328.98,
+      "captured": 49664.28,
+      "face": 187664.7,
+      "reachable": 37772.23,
+      "breakage_rate": 0.791,
+      "label": "Uber Cash (rides + eats)",
+      "tier": "platinum"
+    },
+    {
+      "benefit_id": "plat_walmart_plus",
+      "entitled": 204893.72,
+      "captured": 35132.35,
+      "face": 169761.37,
+      "reachable": 61198.71,
+      "breakage_rate": 0.829,
+      "label": "Walmart+ monthly membership credit",
+      "tier": "platinum"
+    },
+    {
+      "benefit_id": "everyday_clear",
+      "entitled": 197026.91,
+      "captured": 43468.37,
+      "face": 153558.54,
+      "reachable": 12105.81,
+      "breakage_rate": 0.779,
+      "label": "CLEAR Plus credit",
+      "tier": "everyday"
+    },
+    {
+      "benefit_id": "gold_dining",
+      "entitled": 111345.03,
+      "captured": 22942.03,
+      "face": 88403.0,
+      "reachable": 18231.17,
+      "breakage_rate": 0.794,
+      "label": "Monthly dining credit (Grubhub, partners)",
+      "tier": "gold"
+    },
+    {
+      "benefit_id": "plat_lounge_priority_pass",
+      "entitled": 0.0,
+      "captured": 1639.0,
+      "face": 79281.07,
+      "reachable": 79281.07,
+      "breakage_rate": null,
+      "label": "Priority Pass Select lounge access",
+      "tier": "platinum"
+    },
+    {
+      "benefit_id": "gold_uber",
+      "entitled": 111345.03,
+      "captured": 33262.0,
+      "face": 78083.03,
+      "reachable": 4209.92,
+      "breakage_rate": 0.701,
+      "label": "Monthly Uber Cash",
+      "tier": "gold"
+    },
+    {
+      "benefit_id": "gold_resort",
+      "entitled": 88000.0,
+      "captured": 14211.24,
+      "face": 73788.76,
+      "reachable": 3630.54,
+      "breakage_rate": 0.839,
+      "label": "Semiannual hotel/resort credit",
+      "tier": "gold"
+    },
+    {
+      "benefit_id": "everyday_transit",
+      "entitled": 72274.02,
+      "captured": 6589.38,
+      "face": 65684.64,
+      "reachable": 7633.54,
+      "breakage_rate": 0.909,
+      "label": "Monthly transit/commute credit",
+      "tier": "everyday"
+    },
+    {
+      "benefit_id": "gold_dunkin",
+      "entitled": 77941.49,
+      "captured": 16522.64,
+      "face": 61418.85,
+      "reachable": 11165.09,
+      "breakage_rate": 0.788,
+      "label": "Monthly Dunkin' credit",
+      "tier": "gold"
+    },
+    {
+      "benefit_id": "plat_lounge_delta_skyclub",
+      "entitled": 0.0,
+      "captured": 107.0,
+      "face": 16166.0,
+      "reachable": 16166.0,
+      "breakage_rate": null,
+      "label": "Delta Sky Club visits (Medallion year)",
+      "tier": "platinum"
+    }
+  ],
+  "breakage_heatmap": [
+    {
+      "tier": "everyday",
+      "gap": "access",
+      "face": 94327.95
+    },
+    {
+      "tier": "everyday",
+      "gap": "awareness",
+      "face": 184885.4
+    },
+    {
+      "tier": "everyday",
+      "gap": "mismatch",
+      "face": 164015.84
+    },
+    {
+      "tier": "gold",
+      "gap": "access",
+      "face": 227598.83
+    },
+    {
+      "tier": "gold",
+      "gap": "awareness",
+      "face": 469160.91
+    },
+    {
+      "tier": "gold",
+      "gap": "mismatch",
+      "face": 141743.7
+    },
+    {
+      "tier": "platinum",
+      "gap": "access",
+      "face": 1307623.08
+    },
+    {
+      "tier": "platinum",
+      "gap": "awareness",
+      "face": 3632575.82
+    },
+    {
+      "tier": "platinum",
+      "gap": "mismatch",
+      "face": 1948280.45
+    }
+  ],
+  "mapping": {
+    "coverage": 0.42333656777046164,
+    "rule_share": 0.4174127688928875,
+    "classifier_share": 0.005923798877574131,
+    "abstain_share": 0.5766634322295384
+  },
+  "propensity_metrics": {
+    "auc": 0.8796330072069523,
+    "pr_auc": 0.7564469473532753,
+    "brier_raw": 0.1318200013022031,
+    "brier_calibrated": 0.13160261716498795,
+    "test_pos_rate": 0.35139019591068527,
+    "n_train": 158706,
+    "n_val": 50736,
+    "n_test": 58445
+  }
+}

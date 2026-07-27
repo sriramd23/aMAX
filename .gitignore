@@ -1,0 +1,60 @@
+# ---- Python environment & caches ----
+.venv/
+venv/
+.uvcache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+dist/
+build/
+
+# ---- Node (web/) ----
+node_modules/
+.next/
+.vite/
+web/dist/
+*.log
+npm-debug.log*
+
+# ---- Tooling / session junk ----
+.playwright-mcp/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ---- Secrets ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+kaggle.json
+
+# ---- Submitted separately, not part of the build ----
+proposal.txt
+PROPOSAL.md
+PRESENTATION.md
+DECK_PROMPT.md
+
+# ---- Generated, and deliberately NOT ignored ----
+# artifacts/ IS committed (~45 MB) so a fresh clone runs the demo with one
+# command and no data build. Regenerate with `python run.py demo` (seed 7,
+# byte-for-byte identical).
+
+# Written by `python -m scripts.fetch_tabformer`; absent by design
+config/calibration.json
+
+# Executed notebook — regenerate with `python run.py notebook`
+eval/eval.ipynb
+
+# Packaging output
+amax.zip
