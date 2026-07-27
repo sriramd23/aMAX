@@ -36,8 +36,8 @@ A backend analytics engine that quantifies, in dollars, the card benefits each m
 **Nothing needs to be installed first** — no Python, no pip, no admin rights. Only an internet connection.
 
 ```bash
-git clone https://github.com/<you>/benefit-under-utilisation.git
-cd benefit-under-utilisation
+git clone https://github.com/sriramd23/aMAX.git
+cd aMAX
 ./install.sh --serve
 ```
 
@@ -45,8 +45,8 @@ cd benefit-under-utilisation
 <summary>Windows (PowerShell)</summary>
 
 ```powershell
-git clone https://github.com/<you>/benefit-under-utilisation.git
-cd benefit-under-utilisation
+git clone https://github.com/sriramd23/aMAX.git
+cd aMAX
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Serve
 ```
 
